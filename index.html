@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Reckoner">
+<meta name="theme-color" content="#14162a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-512.png">
+<title>Reckoner: The Realm of Veritas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#14162a; --night2:#1d2038; --ink:#2b2418; --parch:#f1e6cc; --parch2:#e6d6b0;
+    --gold:#c9a24a; --pale:#e8cd8c; --red:#8e2f2a; --green:#3f6b3a; --muted:#6d5f45;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--night);color:var(--ink);font-family:"EB Garamond",Georgia,serif;font-size:19px;line-height:1.5}
+  body{min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    background:radial-gradient(ellipse at top,#262a4a 0%,var(--night) 60%) fixed}
+  .wrap{max-width:680px;margin:0 auto;padding:18px 16px 40px}
+  header.bar{display:flex;justify-content:space-between;align-items:center;color:var(--pale);font-family:Cinzel,serif;font-size:14px;letter-spacing:.06em;padding:4px 4px 12px}
+  header.bar .rank{color:var(--gold)}
+  .card{background:linear-gradient(180deg,var(--parch),var(--parch2));border-radius:14px;padding:22px 20px;box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 0 0 1px rgba(120,90,40,.35), inset 0 0 40px rgba(140,100,40,.18);margin-bottom:16px}
+  h1,h2,h3{font-family:Cinzel,serif;font-weight:700;margin:0 0 8px;color:var(--ink)}
+  h1{font-size:30px;line-height:1.15;text-align:center}
+  h2{font-size:23px}
+  h3{font-size:16px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+  .kicker{font-family:Cinzel,serif;font-size:13px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+  p{margin:0 0 12px}
+  .speech{font-style:italic;border-left:3px solid var(--gold);padding:2px 0 2px 12px;margin:0 0 12px}
+  .prompt{font-weight:600;margin-top:14px}
+  .btn{display:block;width:100%;text-align:left;font:inherit;font-size:18px;color:var(--ink);background:#fbf4e2;border:1px solid #b99a5c;border-radius:10px;padding:13px 14px;margin:9px 0;cursor:pointer;transition:transform .08s, background .15s}
+  .btn:active{transform:scale(.985);background:#f3e6c4}
+  .btn .tag{font-family:Cinzel,serif;font-weight:700;color:var(--gold);margin-right:8px}
+  .btn.primary{background:var(--night2);color:var(--pale);border-color:var(--gold);text-align:center;font-family:Cinzel,serif;letter-spacing:.06em}
+  .btn.small{font-size:16px;padding:10px 12px}
+  .btn[disabled]{opacity:.45;cursor:default}
+  .tools{display:flex;gap:8px;margin:6px 0 4px}
+  .tools .btn{text-align:center;font-family:Cinzel,serif;font-size:14px;letter-spacing:.04em;margin:0}
+  .qa{background:rgba(255,255,255,.5);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:17px}
+  .qa b{display:block;color:var(--muted);font-size:15px}
+  .panel{display:none}
+  .panel.open{display:block}
+  .trance{background:var(--night2);color:#e9e2cf;border-radius:12px;padding:16px;margin:10px 0}
+  .trance h3{color:var(--pale)}
+  .trance ul{margin:4px 0 12px;padding-left:20px}
+  .score{font-family:Cinzel,serif;text-align:center;font-size:20px;margin:6px 0 12px}
+  .score .pts{font-size:42px;display:block;line-height:1}
+  .good{color:var(--green)} .mid{color:#9a6a1f} .bad{color:var(--red)}
+  .lesson{background:rgba(201,162,74,.18);border:1px solid rgba(201,162,74,.55);border-radius:10px;padding:12px 14px;margin:12px 0}
+  .lesson b{font-family:Cinzel,serif}
+  .center{text-align:center}
+  .seal{width:92px;height:92px;display:block;margin:0 auto 10px;border-radius:20px}
+  .progress{display:flex;gap:5px;margin:6px 0 14px}
+  .progress span{flex:1;height:6px;border-radius:3px;background:rgba(232,205,140,.2)}
+  .progress span.done{background:var(--gold)}
+  .progress span.now{background:var(--pale)}
+  table.rev{width:100%;border-collapse:collapse;font-size:17px}
+  table.rev td{padding:7px 4px;border-bottom:1px solid rgba(110,90,50,.25)}
+  table.rev td:last-child{text-align:right;font-family:Cinzel,serif}
+  .fade{animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  header.bar .rank{cursor:pointer;text-align:right}
+  .xpbar{height:10px;border-radius:5px;background:rgba(110,90,50,.2);overflow:hidden;margin:6px 0 4px}
+  .xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--pale));border-radius:5px;transition:width .6s}
+  .xpmini{height:4px;margin:0 4px 10px;background:rgba(232,205,140,.15)}
+  .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+  .badge{background:rgba(255,255,255,.55);border:1px solid #c7ab70;border-radius:12px;padding:10px;text-align:center;font-size:15px;line-height:1.3}
+  .badge .ic{font-size:30px;display:block;margin-bottom:4px}
+  .badge b{display:block;font-family:Cinzel,serif;font-size:13px;margin-bottom:3px}
+  .badge.locked{opacity:.4;filter:grayscale(1)}
+  .mission{border:1px solid rgba(201,162,74,.55);border-radius:12px;padding:12px 14px;margin:12px 0;background:rgba(255,255,255,.4)}
+  .mission.done{background:rgba(63,107,58,.12);border-color:var(--green)}
+  .mission h4{font-family:Cinzel,serif;margin:0 0 6px;font-size:15px}
+  textarea{width:100%;min-height:80px;font:inherit;font-size:17px;border:1px solid #b99a5c;border-radius:8px;padding:8px;background:#fffaf0;color:var(--ink)}
+  .toastbox{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 12px);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;z-index:50}
+  .toast{background:var(--night2);color:var(--pale);border:1px solid var(--gold);border-radius:12px;padding:10px 16px;font-family:Cinzel,serif;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.5);animation:pop 3.6s ease forwards;max-width:90vw;text-align:center}
+  .toast small{display:block;font-family:"EB Garamond",serif;font-size:15px;color:#e9e2cf}
+  @keyframes pop{0%{opacity:0;transform:translateY(-12px) scale(.95)}10%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+  .navrow{display:flex;gap:8px}
+  .navrow .btn{text-align:center;font-family:Cinzel,serif;font-size:14px}
+  .xpgain{font-family:Cinzel,serif;color:var(--muted);text-align:center;font-size:15px;margin-top:-6px;margin-bottom:10px}
+  .footer-link{color:var(--pale);opacity:.7;font-size:15px;text-align:center;margin-top:8px;background:none;border:0;font:inherit;width:100%;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar"><span id="hdrLeft">REALM OF VERITAS</span><span class="rank" id="hdrRank" onclick="openProfile()"></span></header>
+  <div class="xpbar xpmini"><i id="hdrXp" style="width:0"></i></div>
+  <div id="app"></div>
+</div>
+<div class="toastbox" id="toasts"></div>
+
+<script>
+const CHAPTERS = [
+{
+  title:"The Merchant of Thornwick",
+  skill:"Correlation vs. Causation",
+  scene:`<p>You ride into the village of Thornwick at dusk. A crowd has gathered around a merchant in purple robes, holding a bronze amulet high.</p>
+  <p class="speech">"Behold, the Dragonward Amulet! Only 50 gold! Every villager who bought one last spring — not ONE has been attacked by a dragon!"</p>
+  <p>Three villagers nod. <span class="speech" style="display:inline;border:0;padding:0">"It's true. Worn mine all year. Never seen a dragon."</span></p>
+  <p>A mother with two children turns to you. <span style="font-style:italic">"You're a Reckoner. Should I buy three?"</span></p>`,
+  questions:[
+    {q:"How many dragon attacks happened here before anyone bought an amulet?", a:"The merchant fidgets. An old woman answers for him: \"Last dragon seen near Thornwick was in my grandfather's day. Sixty years, at least.\""},
+    {q:"Has anyone WITHOUT an amulet been attacked this year?", a:"A farmer laughs. \"I've no amulet and I'm right as rain. Nobody's been attacked. Nobody ever is.\""},
+    {q:"Where do the amulets come from?", a:"\"Ancient forges of the East!\" the merchant declares. The village blacksmith squints. \"That's my bronze. He bought a crate of scrap from me last month.\""}
+  ],
+  trance:{
+    know:["Amulet-wearers haven't been attacked.","The merchant profits if people believe the amulet works."],
+    unknown:["How often dragons attacked before the amulet existed.","Whether people without amulets fared any differently."],
+    assume:["That 'no attacks' happened BECAUSE of the amulet, rather than alongside it."]
+  },
+  choices:[
+    {t:"Tell her to buy them. The testimonials are real, and you can't argue with results.", pts:0,
+     fb:"The testimonials are honest, but they don't show what she thinks they show. Dragons weren't attacking anyone, amulet or not. She spends 150 gold on scrap bronze."},
+    {t:"Ask the crowd how often dragons attacked BEFORE the amulets, and whether anyone without one was attacked.", pts:3,
+     fb:"The truth comes out: no dragon in sixty years, and the amulet-less are just as safe. The crowd puts away their purses. The mother thanks you, and the merchant quietly packs his cart."},
+    {t:"Tell her it's a scam. Merchants like this are always liars.", pts:1,
+     fb:"Your conclusion happens to be right, but your reasoning isn't. You judged the man, not the claim. The crowd hears an insult instead of a reason, and half of them buy anyway."},
+    {t:"Tell her to buy just one, to be safe. What's the harm?", pts:0,
+     fb:"'Just to be safe' sounds wise, but it means paying for protection from nothing. The harm is 50 gold her children needed for winter."}
+  ],
+  lesson:"<b>Correlation is not causation.</b> Two things happening together doesn't mean one caused the other. Always ask: <i>What was happening before? What happens to people who didn't do it?</i> That comparison is called checking the <b>base rate</b>.",
+  life:"\"I started taking this supplement and haven't caught a cold all year.\" Ask: how many colds did you catch the year before?"
+},
+{
+  title:"The Missing Mare",
+  skill:"Jumping to Conclusions",
+  scene:`<p>At Branwell Manor, Lord Branwell's prize mare has vanished in the night. He is furious.</p>
+  <p class="speech">"It was the stablehand, Tobin! His boots are caked in mud, and the night watch saw him by the gate at midnight. He hangs at noon!"</p>
+  <p>Tobin, barely sixteen, is shaking. The lord turns to you. <span style="font-style:italic">"Reckoner, confirm it so we can be done."</span></p>`,
+  questions:[
+    {q:"Tobin, why were you at the gate at midnight?", a:"\"I heard the mare kicking her stall, my lord. I went to check, and the gate was already standing open. I ran to find her but lost her tracks in the dark.\""},
+    {q:"Has it rained recently?", a:"The steward nods. \"Poured all night. Every man on this estate has muddy boots this morning, including the guards and his lordship.\""},
+    {q:"Is anything else missing?", a:"The groom scratches his head. \"Now you mention it, a saddle's gone, and the farrier's tools. And the farrier rode out of town at dawn, said he had family business.\""}
+  ],
+  trance:{
+    know:["The mare is gone.","Tobin was near the gate at midnight.","Tobin's boots are muddy."],
+    unknown:["Who else was awake and had access.","Whether anything else is missing.","Why Tobin was at the gate."],
+    assume:["That the first suspect is the right one.","That muddy boots mean something special."]
+  },
+  choices:[
+    {t:"Agree with the lord. The evidence all points to Tobin.", pts:0,
+     fb:"Tobin hangs at noon. Three days later the mare is sold at a market two towns over by a man matching the farrier's description. You confirmed a story instead of testing it."},
+    {t:"Tobin seems honest. His fear looks real. Declare him innocent.", pts:0,
+     fb:"You might be right, but you guessed from a face. Liars can shake and honest men can look guilty. The lord ignores you, because a feeling is not a reason."},
+    {t:"Before anyone hangs, list every person who could have done it, and test each one against the evidence.", pts:3,
+     fb:"Mud is on everyone's boots, so it points at no one. Tobin's story matches the open gate. The missing saddle and tools and the farrier's dawn departure fit far better. Riders catch the farrier on the east road, mare in tow. Tobin lives."},
+    {t:"Lock Tobin up and pressure him until he confesses.", pts:0,
+     fb:"A frightened boy will confess to anything to make the pressure stop. A forced confession gives you an answer, not the truth."}
+  ],
+  lesson:"<b>Don't stop at the first explanation.</b> Before deciding, list the <b>alternative explanations</b>. Also watch for evidence that fits everyone (like mud after rain). Evidence that points at everyone points at no one.",
+  life:"A church member is short with you after service. Before deciding they're upset with you: are they tired, sick, worried about something at home?"
+},
+{
+  title:"The Bridge of Ashwater",
+  skill:"False Dilemma",
+  scene:`<p>The village of Ashwater depends on an ancient timber bridge, and it creaks badly. In the square, a priestess of the river stands on a barrel.</p>
+  <p class="speech">"The river spirit is angry! EITHER we give the temple this year's harvest gold, OR the bridge collapses by spring and our children drown!"</p>
+  <p>The villagers look terrified. The headman asks you, <span style="font-style:italic">"Reckoner, do we pay?"</span></p>`,
+  questions:[
+    {q:"Who keeps the gold once it's given?", a:"The priestess lifts her chin. \"The temple holds it, on behalf of the spirit.\""},
+    {q:"What does a mason say about the bridge?", a:"Old Hedda the mason spits. \"Three timbers are rotted through. Replace them for about 40 gold and it'll stand another twenty years. Nobody asked me.\""},
+    {q:"Has the spirit been paid before?", a:"The headman thinks. \"Twice, in my father's time. Both times the bridge held... after masons repaired it later that same year.\""}
+  ],
+  trance:{
+    know:["The bridge really is in poor shape.","The temple receives the gold if the village pays."],
+    unknown:["Whether there are other ways to save the bridge.","What a builder would recommend."],
+    assume:["That there are only two options: pay or disaster."]
+  },
+  choices:[
+    {t:"Pay. You can't gamble with children's lives.", pts:0,
+     fb:"The temple grows rich. The rotted timbers stay rotted. In spring, a cart breaks through the planks. Fear made two options feel like the only two."},
+    {t:"Refuse. The spirit is superstition, so the bridge is fine.", pts:1,
+     fb:"You saw through the spirit, but you overcorrected. The bridge really IS failing. Rejecting a bad argument doesn't make the opposite claim true."},
+    {t:"Point out that there are more than two choices, and ask the mason what the bridge actually needs.", pts:3,
+     fb:"The village spends 40 gold on new timbers instead of a whole harvest on the temple. The bridge is sound by winter. The priestess is not pleased."},
+    {t:"Compromise: pay the temple half the gold.", pts:0,
+     fb:"Splitting the difference still accepts the false framing. Half the gold is gone and the timbers are still rotten."}
+  ],
+  lesson:"<b>Watch for false dilemmas.</b> When someone says \"either A or B,\" ask: <i>Are those really the only options?</i> Also ask <b>who benefits</b> if I believe this.",
+  life:"\"Either we build the new building or the church dies.\" Are there other ways to grow? What are the real options?"
+},
+{
+  title:"The Council of Dunmere",
+  skill:"Judging Arguments, Not People",
+  scene:`<p>The Duke's council debates building a great granary. Lord Varick, the general who won the Siege of Ashford, rises.</p>
+  <p class="speech">"A granary is a waste. I have commanded ten thousand men. I know supply better than anyone in this room."</p>
+  <p>Steward Pell, a commoner, holds up ledgers showing three famines in twenty years. Varick sneers: <span style="font-style:italic">"Why should we listen to the son of a pig farmer?"</span></p>
+  <p>The Duke turns to you. <span style="font-style:italic">"Reckoner. Who is right?"</span></p>`,
+  questions:[
+    {q:"Lord Varick, what is your actual reasoning?", a:"\"Granaries draw rats and thieves, and the grain spoils. Better to buy grain from our neighbors when we need it.\""},
+    {q:"Steward Pell, where do your numbers come from?", a:"\"Twenty years of temple tax records, my lord. In each famine year, grain prices tripled and people starved by midwinter.\""},
+    {q:"Has buying grain from neighbors worked during a famine?", a:"Pell answers quietly. \"In the last famine, our neighbors were starving too. They refused to sell at any price.\""}
+  ],
+  trance:{
+    know:["Varick is a great general.","Pell has twenty years of records.","Varick attacked Pell's family, not his numbers."],
+    unknown:["Whether Varick's military experience applies to civilian famine.","Whether buying grain in a crisis actually works."],
+    assume:["That a famous man must be right.","That a rude man must be wrong."]
+  },
+  choices:[
+    {t:"Side with Lord Varick. He's the proven expert.", pts:0,
+     fb:"Varick is an expert in war, not famine. His fame carries the vote. Four winters later, famine comes, the neighbors won't sell, and Dunmere starves."},
+    {t:"Side with Pell, because Varick's insult proves he's arrogant and wrong.", pts:1,
+     fb:"Varick WAS rude, but rudeness doesn't make his argument false, just as a farmer's son isn't automatically right. You reached a decent answer for a bad reason."},
+    {t:"Weigh each argument on its evidence. Take Varick's rat concern seriously, but Pell's records are stronger.", pts:3,
+     fb:"The granary is built of stone, with cats and guards against rats and thieves. Varick's real concern is answered, and Pell's evidence wins the day. When famine comes, Dunmere eats."},
+    {t:"Tell the Duke both men have a point, and postpone the decision.", pts:0,
+     fb:"Not deciding is a decision. Without a granary, the next famine finds Dunmere unprepared."}
+  ],
+  lesson:"<b>Judge the argument, not the person.</b> Two traps: the <b>appeal to authority</b> (\"he's an expert, so he's right,\" especially outside his field) and the <b>ad hominem</b> (\"he's a pig farmer's son, so he's wrong\"). Best practice: state the other side's argument at its strongest, then test it.",
+  life:"A visiting speaker is famous. Is he speaking in his field? A critic is unpleasant. Is his point still true?"
+},
+{
+  title:"The Healer's Tonic",
+  skill:"Anecdotes vs. Evidence",
+  scene:`<p>A fever is spreading through Millbrook. The healer Marisol holds up a green bottle.</p>
+  <p class="speech">"Old Gerrit drank my tonic and was up in three days! It works!"</p>
+  <p>The village council wants to spend the whole treasury on 500 bottles. The council elder asks, <span style="font-style:italic">"Reckoner, should we buy?"</span></p>`,
+  questions:[
+    {q:"How many people have taken the tonic so far?", a:"Marisol hesitates. \"Gerrit... and my cousin. She recovered too!\""},
+    {q:"How long does this fever usually last?", a:"The town physician sighs. \"Most folk recover on their own in three to five days. It's the very old and the infants who are in real danger.\""},
+    {q:"What's in the tonic?", a:"\"Willow bark, honey, and mint.\" The physician raises an eyebrow. \"Willow bark does ease fever. That much is real.\""}
+  ],
+  trance:{
+    know:["Two people took the tonic and recovered.","Willow bark is a known fever remedy."],
+    unknown:["Whether they would have recovered anyway.","How the tonic does with the high-risk sick."],
+    assume:["That two happy stories prove it works.","Or the reverse: that it's worthless because the evidence is weak."]
+  },
+  choices:[
+    {t:"Buy all 500. People are sick and we have proof it works.", pts:0,
+     fb:"Gerrit would have recovered in three days anyway, as most do. The treasury is empty, and there's nothing left to pay for care of the infants who need it most."},
+    {t:"Dismiss it. Two stories mean nothing, so it's worthless.", pts:1,
+     fb:"Two stories don't prove it works, but they don't prove it fails either. The willow bark has real value. Weak evidence calls for testing, not throwing it out."},
+    {t:"Test it first: give it to some sick volunteers, compare them with similar patients who don't take it, and watch the high-risk cases closely.", pts:3,
+     fb:"In a week the answer is clear: the tonic eases fevers but doesn't shorten them. The council buys a modest supply for the elderly and infants, and saves the rest of the treasury for care."},
+    {t:"Buy it for everyone, just in case.", pts:0,
+     fb:"'Just in case' spends money you'll need for things that are proven. When the treasury is empty, the real needs go unmet."}
+  ],
+  lesson:"<b>Anecdotes aren't evidence.</b> A few stories, especially when most people get better on their own, can't tell you what works. Ask: <i>How many? Compared to what? Would it have happened anyway?</i> And don't swing to the opposite extreme: weak evidence means <b>test it</b>, not \"it's false.\"",
+  life:"\"My neighbor's cousin tried this and it cured her.\" Most ailments come and go on their own. What do larger, fair comparisons show?"
+},
+{
+  title:"The Two Scouts",
+  skill:"Weighing Sources & Confirmation Bias",
+  scene:`<p>Prince Alaric wants to march on the enemy camp at Greywold. Two scouts return.</p>
+  <p>Elric, the prince's boyhood friend: <span class="speech" style="display:inline;border:0;padding:0">"They're weak, Highness. Two hundred men at most!"</span></p>
+  <p>Nyra, a quiet scout from a rival house: <span class="speech" style="display:inline;border:0;padding:0">"Two thousand, Highness. Perhaps more."</span></p>
+  <p>The prince grins. <span style="font-style:italic">"Elric has never failed me. Reckoner, we march at dawn. Agreed?"</span></p>`,
+  questions:[
+    {q:"Elric, how did you count them?", a:"\"From the ridge, at dusk. I saw only a handful of campfires.\""},
+    {q:"Nyra, how did you count them?", a:"\"I crept close for two nights. Counted tents along the river: four hundred. And their horse lines stretch half a mile.\""},
+    {q:"Does anything else support either report?", a:"A captain speaks up. \"A merchant from the east says he passed a long column of supply wagons heading for Greywold last week.\""}
+  ],
+  trance:{
+    know:["The reports conflict badly.","Elric watched from far off; Nyra went up close.","The prince clearly prefers Elric's answer."],
+    unknown:["Why there were few campfires.","Whether outside evidence backs either scout."],
+    assume:["That loyalty equals accuracy.","That the answer you want is the true one."]
+  },
+  choices:[
+    {t:"Trust Elric. He's loyal and has never failed the prince.", pts:0,
+     fb:"The army marches into two thousand waiting men. Few fires was an old trick to hide their numbers. Loyalty is a virtue, but it isn't evidence."},
+    {t:"Split the difference: plan for about 1,100 men.", pts:1,
+     fb:"Averaging sounds fair, but when one source is much better than the other, it just means being half wrong. Your army is still badly outnumbered."},
+    {t:"Weigh each scout's method and motive, look for outside confirmation, and gently tell the prince he may be hearing what he wants to hear.", pts:3,
+     fb:"Nyra's close count beats Elric's distant glance, and the supply wagons back her up. The prince bristles, then thanks you. He waits for reinforcements and wins without a slaughter."},
+    {t:"March anyway. Fortune favors the bold.", pts:0,
+     fb:"Fortune favors the prepared. Boldness without information is just a gamble with other men's lives."}
+  ],
+  lesson:"<b>Weigh sources by method, motive, and confirmation.</b> <i>How do they know? What do they want to be true? Does anything independent back them up?</i> And beware <b>confirmation bias</b>, the pull to believe whatever agrees with what we already want.",
+  life:"When you read news that perfectly confirms what you already believe, that's the moment to check it most carefully."
+},
+{
+  title:"The King's Question",
+  skill:"Putting It All Together",
+  scene:`<p>Your final trial. In the throne room, King Aldwyn holds a treaty from the neighboring kingdom of Mereth.</p>
+  <p>The Duchess of Hale: <span class="speech" style="display:inline;border:0;padding:0">"Mereth broke a treaty fifty years ago. They are liars. Any treaty is a trap!"</span></p>
+  <p>The peace envoy: <span class="speech" style="display:inline;border:0;padding:0">"Everyone wants peace! Signing costs us nothing!"</span></p>
+  <p>The King looks at you. <span style="font-style:italic">"Reckoner. What do I do?"</span></p>`,
+  questions:[
+    {q:"What are the treaty's actual terms?", a:"\"Open trade. Both kingdoms cut border garrisons by half. Inspectors from each side may visit the other's forts.\""},
+    {q:"Why did Mereth break the treaty fifty years ago?", a:"The royal historian answers. \"A different dynasty ruled then. The current queen's family overthrew them, partly over that very betrayal.\""},
+    {q:"What does Mereth gain from this treaty?", a:"The trade minister: \"Their harvest failed badly. They need our grain markets, and they need them soon.\""}
+  ],
+  trance:{
+    know:["Mereth broke a treaty fifty years ago, under different rulers.","The treaty includes inspectors.","Mereth has a strong reason to want trade."],
+    unknown:["Whether Mereth will actually reduce its garrisons.","What happens if one side cheats."],
+    assume:["That the past always predicts the future.","That signing has no risk at all."]
+  },
+  choices:[
+    {t:"Reject it. They broke a treaty before, so they'll break this one.", pts:0,
+     fb:"You judged today's rulers by a dynasty that's gone. Mereth, starving and rebuffed, grows desperate, and desperation breeds war. One past event became a rule it never earned."},
+    {t:"Sign immediately. Peace is always good, and it costs nothing.", pts:1,
+     fb:"Peace is good, but 'costs nothing' was never true. Cutting your garrison in half is a real risk if Mereth doesn't follow through. You trusted without checking."},
+    {t:"Sign, but in stages: cut garrisons step by step, with inspectors confirming each step before the next.", pts:3,
+     fb:"Mereth's need for trade gives them every reason to keep faith, and the staged plan protects the kingdom if they don't. Within a year the border is quiet and the markets are full. The King names you Royal Reckoner."},
+    {t:"Delay. Tell the King to wait until the picture is clearer.", pts:0,
+     fb:"The picture rarely gets clearer on its own. Mereth's hunger won't wait, and the chance passes."}
+  ],
+  lesson:"<b>The full Reckoner method:</b> Ask good questions. Check the base rate. List alternatives. Reject false choices. Judge arguments, not people. Test anecdotes. Weigh sources. Avoid both extremes. In short: <b>trust, but verify.</b>",
+  life:"Big decisions — a job, a move, a partnership — rarely call for all-in or all-out. Look for a step-by-step path that tests the waters."
+}
+];
+
+const MISSIONS = [
+  {t:"The Before-and-After Check", d:"This week, catch one \"ever since I started X, Y happened\" claim — in an ad, a conversation, or your own thinking. Ask: What was happening before? What about people who didn't do X? Write what you found."},
+  {t:"Three Other Explanations", d:"The next time someone's behavior bothers you, stop and write down three other explanations before you react. Note afterward which one turned out to be true."},
+  {t:"Break the Either/Or", d:"Find one \"either A or B\" claim this week — in the news, a meeting, or a conversation. Write down at least two more options that were left out, and who benefits from the either/or framing."},
+  {t:"Steelman the Other Side", d:"Pick a view you disagree with. Write its strongest version in 2–3 sentences, the way its best defender would say it. Then write your response to THAT version."},
+  {t:"How Many, Compared to What?", d:"The next time you hear a health or product claim backed by a story, ask: How many people? Compared to whom? Would it have happened anyway? Look for a larger, fair comparison and note what you found."},
+  {t:"Check the Source", d:"Pick one news story that confirms what you already believe. Find a second, independent source. Note how each one knows what it claims, and what each might want to be true."},
+  {t:"The Reckoner's Decision", d:"Choose a real decision you're facing. Run the Seven Questions on it, then write a step-by-step plan that tests before fully committing."}
+];
+
+const LEVELS = [
+  {xp:0,    title:"Squire of Thought"},
+  {xp:100,  title:"Apprentice Questioner"},
+  {xp:250,  title:"Seeker of Truth"},
+  {xp:450,  title:"Adept of Reason"},
+  {xp:700,  title:"Lorekeeper"},
+  {xp:1000, title:"Reckoner"},
+  {xp:1400, title:"High Reckoner"},
+  {xp:1850, title:"Grand Reckoner"}
+];
+
+const BADGES = [
+  {id:"first",   ic:"🗡️", n:"First Steps",      d:"Complete your first trial"},
+  {id:"eye",     ic:"👁️", n:"Inner Eye",        d:"Enter the Reckoner's Trance"},
+  {id:"curious", ic:"🔍", n:"Curious Mind",     d:"Ask all 3 questions in one trial"},
+  {id:"sharp",   ic:"⚡", n:"Sharp Mind",       d:"Score a perfect 3 on your first try"},
+  {id:"second",  ic:"🔁", n:"Second Wisdom",    d:"Retry a trial and get it perfect"},
+  {id:"chain",   ic:"⛓️", n:"Unbroken Chain",   d:"3 perfect first tries in a row"},
+  {id:"c0", ic:"🐉", n:"Dragonward Debunker", d:"Master Trial 1: Correlation vs. Causation"},
+  {id:"c1", ic:"🐎", n:"Truthfinder",         d:"Master Trial 2: Jumping to Conclusions"},
+  {id:"c2", ic:"🌉", n:"Bridgebuilder",       d:"Master Trial 3: False Dilemma"},
+  {id:"c3", ic:"⚖️", n:"Fair Judge",          d:"Master Trial 4: Arguments, Not People"},
+  {id:"c4", ic:"🌿", n:"Healer's Eye",        d:"Master Trial 5: Anecdotes vs. Evidence"},
+  {id:"c5", ic:"🦅", n:"Spymaster",           d:"Master Trial 6: Weighing Sources"},
+  {id:"c6", ic:"👑", n:"Royal Reckoner",      d:"Master Trial 7: Putting It Together"},
+  {id:"inq",     ic:"📜", n:"Inquisitor",       d:"Ask every question in every trial"},
+  {id:"grad",    ic:"🎓", n:"Trials Complete",  d:"Finish all seven trials"},
+  {id:"field",   ic:"🧭", n:"Field Agent",      d:"Complete your first real-world Field Mission"},
+  {id:"living",  ic:"🏛️", n:"Living Reckoner",  d:"Complete all seven Field Missions"},
+  {id:"grand",   ic:"🌟", n:"Grand Reckoner",   d:"Reach the highest title"}
+];
+
+const MAX = CHAPTERS.length*3;
+const KEY = "reckoner-save-v2";
+const LET = "ABCD";
+const $ = id => document.getElementById(id);
+
+let S = load() || fresh();
+function fresh(){ return {ch:0, view:"title", back:"title", asked:[], tranceOpen:false, last:null, order:null,
+  best:[], first:[], qmax:[], trance:[], badges:[], missions:{}, lastXpGain:0}; }
+function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); return s && s.best ? s : null; }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+/* ---------- XP / levels ---------- */
+function xp(){
+  let x=0;
+  S.best.forEach(b=>x+=(b||0)*50);
+  S.qmax.forEach(q=>x+=(q||0)*10);
+  S.trance.forEach(t=>x+=t?10:0);
+  Object.values(S.missions).forEach(m=>x+=m.done?100:0);
+  return x;
+}
+function levelIdx(x){ let i=0; LEVELS.forEach((l,k)=>{ if(x>=l.xp) i=k; }); return i; }
+function levelInfo(){
+  const x=xp(), i=levelIdx(x), cur=LEVELS[i], nxt=LEVELS[i+1];
+  const pct = nxt ? Math.round((x-cur.xp)/(nxt.xp-cur.xp)*100) : 100;
+  return {x, i, title:cur.title, next:nxt, pct};
+}
+function bestTotal(){ return S.best.reduce((a,b)=>a+(b||0),0); }
+
+/* ---------- badges & toasts ---------- */
+function earned(){
+  const n=CHAPTERS.length, e=new Set();
+  if(S.best.filter(b=>b!==undefined && b!==null).length>=1) e.add("first");
+  if(S.trance.some(Boolean)) e.add("eye");
+  if(S.qmax.some(q=>q===3)) e.add("curious");
+  if(S.first.some(f=>f===3)) e.add("sharp");
+  if(S.first.some((f,i)=>f!==undefined && f!==null && f<3 && S.best[i]===3)) e.add("second");
+  for(let i=0;i+2<n;i++) if(S.first[i]===3&&S.first[i+1]===3&&S.first[i+2]===3) e.add("chain");
+  for(let i=0;i<n;i++) if(S.best[i]===3) e.add("c"+i);
+  if(CHAPTERS.every((_,i)=>S.qmax[i]===3)) e.add("inq");
+  if(CHAPTERS.every((_,i)=>S.best[i]!==undefined && S.best[i]!==null)) e.add("grad");
+  const done=Object.values(S.missions).filter(m=>m.done).length;
+  if(done>=1) e.add("field");
+  if(done>=n) e.add("living");
+  if(levelIdx(xp())===LEVELS.length-1) e.add("grand");
+  return e;
+}
+function toast(title, sub, isXp){
+  if(isXp) document.querySelectorAll(".toast.xp").forEach(t=>t.remove());
+  const d=document.createElement("div"); d.className="toast"+(isXp?" xp":"");
+  d.innerHTML = `${title}${sub?`<small>${sub}</small>`:""}`;
+  const box=$("toasts"); box.appendChild(d);
+  while(box.children.length>3) box.firstElementChild.remove();
+  setTimeout(()=>d.remove(), 3800);
+}
+// Call after any state change; compares before/after and celebrates.
+function reward(prevXp, prevLevel){
+  const nowXp=xp(), nowLevel=levelIdx(nowXp), gain=nowXp-prevXp;
+  let delay=0;
+  if(gain>0){ setTimeout(()=>toast(`+${gain} XP`,null,true), delay); delay+=500; }
+  if(nowLevel>prevLevel){
+    const t=LEVELS[nowLevel].title;
+    setTimeout(()=>toast(`⬆ Level ${nowLevel+1}`, `New title: ${t}`), delay); delay+=700;
+  }
+  const e=earned();
+  BADGES.forEach(b=>{
+    if(e.has(b.id) && !S.badges.includes(b.id)){
+      S.badges.push(b.id);
+      setTimeout(()=>toast(`${b.ic} Badge Earned`, b.n), delay); delay+=700;
+    }
+  });
+  save(); header();
+}
+function snap(){ return [xp(), levelIdx(xp())]; }
+
+/* ---------- views ---------- */
+function header(){
+  const L=levelInfo();
+  $("hdrLeft").textContent = S.view==="profile" ? "ACHIEVEMENTS" :
+    S.view==="title" ? "REALM OF VERITAS" :
+    (S.ch < CHAPTERS.length ? `CHAPTER ${S.ch+1} OF ${CHAPTERS.length}` : "TRIALS COMPLETE");
+  $("hdrRank").innerHTML = `Lv ${L.i+1} · ${L.title} 🏅`;
+  $("hdrXp").style.width = L.pct+"%";
+}
+function progress(){
+  return `<div class="progress">${CHAPTERS.map((_,i)=>`<span class="${i<S.ch?'done':(i===S.ch?'now':'')}"></span>`).join("")}</div>`;
+}
+function render(){
+  header();
+  const app=$("app");
+  app.innerHTML = ({title:titleView, scene:sceneView, result:resultView, end:endView, profile:profileView}[S.view]||titleView)();
+  app.firstElementChild && app.firstElementChild.classList.add("fade");
+  window.scrollTo({top:0});
+}
+
+function titleView(){
+  const resume = S.ch>0 && S.ch<CHAPTERS.length;
+  const finished = S.ch>=CHAPTERS.length;
+  return `<div class="card center">
+    <img class="seal" src="apple-touch-icon.png" alt="">
+    <div class="kicker">The Realm of Veritas</div>
+    <h1>Reckoner</h1>
+    <p style="margin-top:12px">Reckoners are rare advisors to kings — trained to gather facts, test them, see through deception, and give judgments they can defend.</p>
+    <p>You are a Reckoner-in-training. Master Aldric will send you through seven trials. Each teaches one skill of clear thinking, then sends you on a <b>Field Mission</b> to use it in real life.</p>
+  </div>
+  <div class="card">
+    <h3>Your Tools</h3>
+    <p><b>🔍 The Question Lens</b> — Ask up to 3 questions in each trial before deciding. +10 XP each.</p>
+    <p><b>◉ Reckoner's Trance</b> — Freeze time to see what you know, what you don't, and what you're assuming. +10 XP.</p>
+    <p><b>⚔ Your Judgment</b> — Up to +150 XP per trial. Retry any trial to improve.</p>
+    <p><b>🧭 Field Missions</b> — Real-world challenges. +100 XP each.</p>
+    <p><b>🏅 Titles & Badges</b> — Rise from Squire of Thought to Grand Reckoner and collect ${BADGES.length} badges.</p>
+    ${finished ? `<button class="btn primary" onclick="go('end')">View Final Judgment</button>`
+      : resume ? `<button class="btn primary" onclick="go('scene')">Continue · Chapter ${S.ch+1}</button>`
+      : `<button class="btn primary" onclick="startNew()">Begin Training</button>`}
+    <div class="navrow"><button class="btn small" onclick="openProfile()">🏅 Achievements</button><button class="btn small" onclick="openProfile('missions')">🧭 Field Missions</button></div>
+    ${(resume||finished) ? `<button class="btn small center" onclick="confirmRestart()">Start Over</button>` : ""}
+  </div>`;
+}
+
+function sceneView(){
+  const c=CHAPTERS[S.ch];
+  if(!S.order){ S.order=shuffle(c.choices.length); save(); }
+  const asked=S.asked, left=3-asked.length, t=c.trance;
+  return `${progress()}<div class="card">
+    <div class="kicker">Chapter ${S.ch+1} · ${c.skill}</div>
+    <h2>${c.title}</h2>
+    ${c.scene}
+    <div class="tools">
+      <button class="btn small" onclick="toggle('qp')">🔍 Questions (${left})</button>
+      <button class="btn small" onclick="toggleTrance()">◉ Trance</button>
+    </div>
+    ${asked.map(i=>`<div class="qa"><b>${c.questions[i].q}</b>${c.questions[i].a}</div>`).join("")}
+    <div id="qp" class="panel">${left>0 ? `<p class="prompt" style="margin-top:8px">Ask a question:</p>${c.questions.map((q,i)=>asked.includes(i)?"":`<button class="btn small" onclick="ask(${i})">${q.q}</button>`).join("")}` : `<p><i>You've asked all your questions.</i></p>`}</div>
+    <div class="trance panel ${S.tranceOpen?'open':''}" id="tr">
+      <h3>Reckoner's Trance</h3>
+      <b>What I know</b><ul>${t.know.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <b>What I don't know</b><ul>${t.unknown.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <b>What I might be assuming</b><ul>${t.assume.map(x=>`<li>${x}</li>`).join("")}</ul>
+    </div>
+    <p class="prompt">What do you do?</p>
+    ${S.order.map((ci,pos)=>`<button class="btn" onclick="choose(${ci})"><span class="tag">${LET[pos]}</span>${c.choices[ci].t}</button>`).join("")}
+  </div>`;
+}
+
+function missionCard(i){
+  const m=MISSIONS[i], st=S.missions[i]||{done:false,note:""};
+  return `<div class="mission ${st.done?'done':''}">
+    <h4>🧭 Field Mission ${i+1}: ${m.t}</h4>
+    <p>${m.d}</p>
+    <textarea placeholder="Field journal: what happened, what you noticed..." oninput="noteMission(${i},this.value)">${esc(st.note||"")}</textarea>
+    <button class="btn small center" onclick="toggleMission(${i})">${st.done ? "✓ Completed (tap to undo)" : "Mark Complete · +100 XP"}</button>
+  </div>`;
+}
+
+function resultView(){
+  const c=CHAPTERS[S.ch], ch=c.choices[S.last];
+  const cls = ch.pts===3?"good":ch.pts===1?"mid":"bad";
+  const verdict = ch.pts===3?"Masterful reasoning":ch.pts===1?"Half right":"A lesson learned";
+  const qNote = S.asked.length===0
+    ? `<p><i>Master Aldric: "You decided without asking a single question. Next time, use your Question Lens first. The answer often hides in what you haven't asked."</i></p>`
+    : S.asked.length===3 ? `<p><i>Master Aldric: "Good. You gathered all the facts before you judged."</i></p>` : "";
+  const isLast = S.ch===CHAPTERS.length-1;
+  return `${progress()}<div class="card">
+    <div class="kicker">Chapter ${S.ch+1} · ${c.skill}</div>
+    <div class="score ${cls}"><span class="pts">${ch.pts}/3</span>${verdict}</div>
+    ${S.lastXpGain>0?`<div class="xpgain">+${S.lastXpGain} XP</div>`:""}
+    <p><b>You chose:</b> ${ch.t}</p>
+    <p>${ch.fb}</p>
+    ${qNote}
+    <div class="lesson">${c.lesson}</div>
+    <p><b>In real life:</b> ${c.life}</p>
+    ${missionCard(S.ch)}
+    ${ch.pts<3 ? `<button class="btn small center" onclick="retry()">↺ Try This Trial Again</button>` : ""}
+    <button class="btn primary" onclick="next()">${isLast ? "Face Your Final Judgment" : "Next Trial →"}</button>
+  </div>`;
+}
+
+function endView(){
+  const p=bestTotal(), L=levelInfo();
+  const msg = p>=19 ? "Master Aldric bows. \"There is nothing more I can teach you. Now go teach others.\""
+    : p>=14 ? "You think clearly under pressure. Kings would be wise to keep you near."
+    : p>=8 ? "You see through the obvious tricks. Now train to catch the subtle ones, especially the ones you want to believe."
+    : "Every Reckoner begins here. Retry the trials; the patterns will start to jump out at you.";
+  return `<div class="card center">
+    <img class="seal" src="apple-touch-icon.png" alt="">
+    <div class="kicker">Trials Complete · Level ${L.i+1}</div>
+    <h1>${L.title}</h1>
+    <div class="score"><span class="pts">${p}/${MAX}</span>judgment score</div>
+    <p>${msg}</p>
+    <p><i>Your training continues in the real world. Complete your Field Missions to reach Grand Reckoner.</i></p>
+  </div>
+  <div class="card">
+    <h3>Your Trials</h3>
+    <table class="rev">${CHAPTERS.map((c,i)=>`<tr><td><a href="#" onclick="replay(${i});return false" style="color:inherit">${i+1}. ${c.skill}</a></td><td class="${S.best[i]===3?'good':S.best[i]===1?'mid':'bad'}">${S.best[i]??0}/3</td></tr>`).join("")}</table>
+    <p style="font-size:15px;color:var(--muted);margin-top:6px">Tap any trial to replay it.</p>
+    ${sevenQuestions()}
+    <div class="navrow"><button class="btn small" onclick="openProfile()">🏅 Achievements</button><button class="btn small" onclick="openProfile('missions')">🧭 Field Missions</button></div>
+    <button class="btn small center" onclick="confirmRestart()">Start Over (erases progress)</button>
+  </div>`;
+}
+
+function sevenQuestions(){
+  return `<div class="lesson" style="margin-top:16px"><b>The Reckoner's Seven Questions</b><br>
+    1. What happened before, or without it?<br>
+    2. What else could explain this?<br>
+    3. Are these really the only options?<br>
+    4. Am I judging the argument or the person?<br>
+    5. How many cases, compared to what?<br>
+    6. How does this source know, and what do they want?<br>
+    7. Is there a careful path that tests before committing?</div>`;
+}
+
+function profileView(){
+  const L=levelInfo(), e=new Set(S.badges);
+  return `<div class="card">
+    <div class="kicker">Level ${L.i+1} of ${LEVELS.length}</div>
+    <h2>${L.title}</h2>
+    <div class="xpbar"><i style="width:${L.pct}%"></i></div>
+    <p style="font-size:16px">${L.x} XP${L.next?` · ${L.next.xp-L.x} XP to <b>${L.next.title}</b>`:" · Highest title reached"}</p>
+    <h3 style="margin-top:14px">Titles</h3>
+    <table class="rev">${LEVELS.map((l,i)=>`<tr style="${i>L.i?'opacity:.45':''}"><td>${i<=L.i?'✓':'🔒'} ${i+1}. ${l.title}</td><td>${l.xp} XP</td></tr>`).join("")}</table>
+  </div>
+  <div class="card">
+    <h3>Badges · ${S.badges.length}/${BADGES.length}</h3>
+    <div class="badges">${BADGES.map(b=>`<div class="badge ${e.has(b.id)?'':'locked'}"><span class="ic">${b.ic}</span><b>${b.n}</b>${b.d}</div>`).join("")}</div>
+  </div>
+  <div class="card" id="missions">
+    <h3>Field Missions · ${Object.values(S.missions).filter(m=>m.done).length}/${MISSIONS.length}</h3>
+    <p style="font-size:17px">Real-world challenges. A mission unlocks when you finish its trial.</p>
+    ${MISSIONS.map((m,i)=> (S.best[i]!==undefined && S.best[i]!==null) ? missionCard(i)
+      : `<div class="mission" style="opacity:.5"><h4>🔒 Field Mission ${i+1}</h4><p>Complete Trial ${i+1} to unlock.</p></div>`).join("")}
+    ${sevenQuestions()}
+    <button class="btn primary" onclick="closeProfile()">← Back</button>
+  </div>`;
+}
+
+/* ---------- actions ---------- */
+function esc(s){ return s.replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function shuffle(n){ const a=[...Array(n).keys()]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function go(v){ S.view=v; save(); render(); }
+function startNew(){ S=fresh(); S.view="scene"; save(); render(); }
+function confirmRestart(){
+  // inline confirm without browser dialogs
+  const app=$("app");
+  app.innerHTML = `<div class="card center fade"><h2>Start Over?</h2><p>This erases your trials, XP, titles, badges, and mission notes.</p>
+    <button class="btn primary" onclick="S=fresh();save();render()">Yes, erase and start over</button>
+    <button class="btn small center" onclick="render()">Cancel</button></div>`;
+}
+function openProfile(anchor){
+  if(S.view!=="profile") S.back=S.view;
+  S.view="profile"; save(); render();
+  if(anchor){ setTimeout(()=>{ const el=$(anchor); el && el.scrollIntoView({behavior:"smooth"}); }, 60); }
+}
+function closeProfile(){ S.view=S.back||"title"; save(); render(); }
+function toggle(id){ $(id).classList.toggle("open"); }
+function toggleTrance(){
+  const [px,pl]=snap();
+  S.tranceOpen=!S.tranceOpen;
+  if(S.tranceOpen) S.trance[S.ch]=true;
+  $("tr").classList.toggle("open", S.tranceOpen);
+  reward(px,pl);
+}
+function ask(i){
+  if(S.asked.length>=3 || S.asked.includes(i)) return;
+  const [px,pl]=snap();
+  S.asked.push(i);
+  S.qmax[S.ch]=Math.max(S.qmax[S.ch]||0, S.asked.length);
+  const y=window.scrollY; render(); window.scrollTo({top:y});
+  if(S.asked.length<3) $("qp").classList.add("open");
+  reward(px,pl);
+}
+function choose(ci){
+  const [px,pl]=snap();
+  const pts=CHAPTERS[S.ch].choices[ci].pts;
+  if(S.first[S.ch]===undefined || S.first[S.ch]===null) S.first[S.ch]=pts;
+  S.best[S.ch]=Math.max(S.best[S.ch]??0, pts);
+  S.last=ci; S.view="result";
+  S.lastXpGain = xp()-px;
+  render(); reward(px,pl);
+}
+function retry(){ S.view="scene"; S.asked=[]; S.tranceOpen=false; S.order=shuffle(CHAPTERS[S.ch].choices.length); save(); render(); }
+function replay(i){ S.ch=i; S.asked=[]; S.tranceOpen=false; S.order=null; S.view="scene"; save(); render(); }
+function next(){
+  const n = CHAPTERS.findIndex((_,i)=>S.best[i]===undefined || S.best[i]===null);
+  S.ch = n===-1 ? CHAPTERS.length : n;
+  S.asked=[]; S.tranceOpen=false; S.last=null; S.order=null;
+  S.view = S.ch>=CHAPTERS.length ? "end" : "scene";
+  save(); render();
+}
+function toggleMission(i){
+  const [px,pl]=snap();
+  const st=S.missions[i]||{done:false,note:""};
+  st.done=!st.done; S.missions[i]=st;
+  const y=window.scrollY; render(); window.scrollTo({top:y});
+  reward(px,pl);
+}
+function noteMission(i,v){ const st=S.missions[i]||{done:false,note:""}; st.note=v; S.missions[i]=st; save(); }
+
+render();
+reward(xp(), levelIdx(xp())); // sync badges silently on load if any were missed
+</script>
+</body>
+</html>
