@@ -1049,7 +1049,8 @@ function togM(L,C){const k=mk(L,C),st=S.missions[k]||{done:false,note:""};st.don
 function resultV(){
   const c=cs(), ch=c.c[S.last], p=ch[1];
   const cls=p===3?"good":p===1?"mid":"bad", v=p===3?"Sound judgment":p===1?"Partially sound":"Flawed judgment";
-  const n=S.asked.length===0?`<p><i>Dr. Ward, your instructor: "You decided without a single inquiry. In the real world, the decisive fact is usually the one you didn't ask about."</i></p>`
+  const n=S.asked.length===0 && p===3 ? `<p><i>Dr. Ward, your instructor: "Correct, and notice you didn't need to ask this time. Make inquiries a habit anyway; most real situations won't be this clear, and the deciding fact is often the one you only find by asking."</i></p>`
+    :S.asked.length===0?`<p><i>Dr. Ward, your instructor: "You decided without a single inquiry. Use the Inquiries button before you judge. In the real world, the deciding fact is usually the one you didn't ask about."</i></p>`
     :S.asked.length===3?`<p><i>Dr. Ward: "Good. You gathered the facts before rendering judgment."</i></p>`:"";
   const last=S.C===PER-1;
   return `<div class="progress">${[...Array(PER).keys()].map(i=>`<span class="${i<=S.C?'done':''}"></span>`).join("")}</div>
