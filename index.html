@@ -91,7 +91,7 @@ textarea{min-height:76px}
 </head>
 <body>
 <div class="wrap">
-  <header class="bar noprint"><span id="hL">KEYSTONE SOCIETY</span><span class="rt" id="hR" onclick="go('cabinet')"></span></header>
+  <header class="bar noprint"><span id="hL" onclick="go('home')" style="cursor:pointer">KEYSTONE SOCIETY</span><span class="rt" id="hR" onclick="go('cabinet')"></span></header>
   <div id="app"></div>
 </div>
 <div class="toastbox" id="toasts"></div>
@@ -1151,7 +1151,8 @@ function confirmReset(){
   $("app").innerHTML=`<div class="card center fade"><h2>Reset program?</h2><p>This erases all scores, certifications, badges, and mission notes.</p>
   <button class="btn primary" onclick="S=fresh();save();render()">Yes, erase everything</button><button class="btn ghost" onclick="render()">Cancel</button></div>`;
 }
-if(!S.name) S.view="setup";
+// Always open at the start screen; the member navigates from there.
+S.view = S.name ? "home" : "setup"; S.practice=false; save();
 render(); check();
 
 </script>
