@@ -95,17 +95,21 @@ textarea{min-height:76px}
 .mrow{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid #e6e9f0;cursor:pointer}
 .mrow:last-child{border-bottom:0}.mrow b{display:block;font-size:15.5px}.mrow span{font-size:14px;color:var(--muted)}
 .mrow .go{margin-left:auto;font-size:26px;color:var(--gold);line-height:1}
+.cv-pod{border:1px solid rgba(201,162,74,.35);border-radius:10px;padding:10px 12px;margin:0 0 18px;font-size:14px;color:#cbd5e1;text-align:left;line-height:1.45}
+.cv-pod-k{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}.cv-pod b{color:#f8fafc;display:block;font-size:15px;margin-bottom:2px}
+.sel{width:100%;font:inherit;font-size:16px;padding:9px;border:1px solid #cfd5e0;border-radius:8px;background:#fff;margin:4px 0 6px}
+label{color:var(--ink)}
 /* cover */
 .cover{min-height:calc(100vh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center}
-.cv-frame{width:100%;max-width:460px;border:1px solid rgba(201,162,74,.55);outline:1px solid rgba(201,162,74,.25);outline-offset:6px;border-radius:6px;padding:38px 24px 30px;text-align:center;color:#e5e9f0;
+.cv-frame{width:100%;max-width:460px;border:1px solid rgba(201,162,74,.55);outline:1px solid rgba(201,162,74,.25);outline-offset:6px;border-radius:6px;padding:26px 22px 24px;text-align:center;color:#e5e9f0;
   background:radial-gradient(ellipse at 50% 0%,rgba(201,162,74,.10),transparent 60%),linear-gradient(180deg,#131c33,#0b1223);box-shadow:0 20px 50px rgba(0,0,0,.55)}
-.cv-top{font-size:11px;letter-spacing:.35em;color:var(--gold);margin-bottom:22px}
-.cv-logo{width:110px;height:110px;border-radius:24px;box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 0 1px rgba(201,162,74,.4)}
-.cv-rule{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px auto}
-.cv-name{font-size:34px;font-weight:700;letter-spacing:.22em;line-height:1.2;color:#f8fafc;padding-left:.22em}
+.cv-top{font-size:11px;letter-spacing:.35em;color:var(--gold);margin-bottom:14px}
+.cv-logo{width:84px;height:84px;border-radius:24px;box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 0 1px rgba(201,162,74,.4)}
+.cv-rule{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:14px auto}
+.cv-name{font-size:30px;font-weight:700;letter-spacing:.22em;line-height:1.2;color:#f8fafc;padding-left:.22em}
 .cv-tag{font-family:Georgia,serif;font-style:italic;font-size:18px;color:var(--pale)}
-.cv-motto{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#94a3b8;margin:14px 0 26px;line-height:1.7}
-.cv-welcome{font-size:15px;color:#cbd5e1;margin-bottom:22px;line-height:1.5}.cv-welcome b{color:#f8fafc;font-size:17px}.cv-welcome span{color:var(--gold);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.cv-motto{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#94a3b8;margin:10px 0 16px;line-height:1.6}
+.cv-welcome{font-size:15px;color:#cbd5e1;margin-bottom:14px;line-height:1.5}.cv-welcome b{color:#f8fafc;font-size:17px}.cv-welcome span{color:var(--gold);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .cv-enter{font:inherit;font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:15px;color:#0f172a;background:linear-gradient(135deg,#e8cd8c,#c9a24a);border:0;border-radius:999px;padding:14px 48px;cursor:pointer;box-shadow:0 6px 18px rgba(201,162,74,.35)}
 .cv-enter:active{transform:scale(.97)}
 /* membership card */
@@ -823,6 +827,376 @@ r:"With your kids, grandkids, employees, and friends: the best gift isn't your a
 m:["Teach One Person","Teach one person one skill from this program by asking questions, not lecturing. Write down what happened and what they discovered on their own."]}
 ]});
 
+// Alternate scenarios used when a level is retaken, so retakes test the skill, not memory.
+// Each tests the same principle as the original case at the same position.
+const RETAKE=[
+[
+{t:"The New Parking Lot",sc:`<p>Your city repaved the downtown parking lot in March. By June, downtown restaurant sales are up 25%. A councilman proposes repaving every lot in the city: $2 million.</p><p>The mayor asks your opinion.</p>`,
+c:[["Support it. The sales jump speaks for itself.",0,"Sales rise every summer, and a new concert series also started in May. The repaving had little to do with it."],
+["Ask how sales changed in past summers and in areas without new lots, and what else changed this spring.",3,"Restaurants citywide rose 22% (it's summer), and a concert series started downtown. You recommend measuring before spending $2 million."],
+["Oppose it. Politicians always waste money.",1,"Maybe so, but you judged the councilman, not the evidence."],
+["Repave a few more lots to be safe.",0,"That still spends money on an untested claim."]]},
+{t:"The Missing Laptop",sc:`<p>A laptop vanished from your office's conference room. The receptionist says the cleaning contractor was there last night. Your manager wants to cancel the cleaning contract today.</p>`,
+c:[["Cancel the contract. The cleaners were there, so it's obvious.",0,"A week later the laptop turns up in an employee's car. He'd borrowed it for a weekend presentation and forgot to tell anyone."],
+["List everyone who had access and every possible explanation, including someone borrowing it, before acting.",3,"Twelve people had keys. An email reveals a coworker took it home for a presentation. No theft, and no contract canceled unfairly."],
+["Defend the cleaners. They've always been honest.",0,"A feeling isn't evidence, and nobody checks the facts."],
+["Demand the cleaners prove they didn't take it.",0,"Proving a negative is nearly impossible, and the real answer goes unfound."]]},
+{t:"The Utility Shutoff",sc:`<p>A man calls claiming to be from the electric company: <i>"Your account is past due. A crew is on the way to cut your power in 45 minutes unless you pay $480 now with a prepaid card."</i> You're sure you paid last month.</p>`,
+c:[["Pay. You can't be without power in this heat.",0,"The electric company never called. The prepaid card money is gone for good."],
+["Recognize the false choice. Hang up and call the number on your actual bill.",3,"The utility confirms your account is current and that it never demands prepaid cards. You report the call."],
+["Hang up without checking anything.",1,"You avoided the scam, but you never confirmed your account, and you didn't warn anyone."],
+["Offer to pay half now.",0,"Accepting their framing still costs you money."]]},
+{t:"The Safety Proposal",sc:`<p>At the HOA meeting, a 30-year-old resident proposes speed bumps after measuring traffic on her street for a month. A longtime board member says: <i>"I've lived here 40 years. We don't need speed bumps. And frankly, she just moved in."</i></p>`,
+c:[["Side with the board member's 40 years of experience.",0,"Experience isn't data. She measured cars averaging 38 mph in a 25 zone."],
+["Side with her because he was dismissive.",1,"His rudeness doesn't make his concerns wrong. He may have real points about cost or emergency vehicles."],
+["Weigh the data and his actual concerns on their merits, regardless of who raised them.",3,"Her speed data is strong. His real concern turns out to be fire truck access, so the board chooses speed cushions that trucks can straddle. Both concerns are met."],
+["Table it until everyone agrees.",0,"Cars keep speeding while you wait for unanimity."]]},
+{t:"The Lottery Strategy",sc:`<p>A coworker swears by a lottery strategy: <i>"My uncle played the same birthday numbers for 20 years and won $250,000. Persistence pays!"</i> He now spends $40 a week on tickets and wants you to join his pool.</p>`,
+c:[["Join. His uncle proves it works.",0,"You heard about one winner. Millions played birthdays for 20 years and won nothing. Those are the stories nobody tells."],
+["Ask how many people played the same way and lost, and look at the actual odds.",3,"The odds of that jackpot are about 1 in 25 million per ticket. You keep your $40 a week and invest it instead."],
+["Tell him he's an idiot.",1,"Correct about the odds, but insults end the conversation."],
+["Buy one ticket so you don't miss out.",0,"FOMO is exactly how lotteries profit."]]},
+{t:"The Miracle Cure Post",sc:`<p>A relative shares a post: <i>"Doctors HATE this! Common spice cures diabetes in 30 days. Big Pharma is hiding it!"</i> It has 50,000 likes. You've never trusted drug companies.</p>`,
+c:[["Share it. Drug companies can't be trusted.",0,"The post links to a site selling the spice in pills. No study supports the claim. Your distrust made it feel true."],
+["Dismiss it. Anything online is fake.",1,"Right this time, but not everything online is fake. Checking is the skill."],
+["Check who posted it and what they sell, look for actual studies, and notice your own bias.",3,"It's from a supplement seller, and medical reviews find no such cure. You gently share what you found."],
+["Share it saying 'not sure if true.'",0,"Disclaimers don't stop false claims from spreading."]]},
+{t:"The Franchise Pitch",sc:`<p>Your nephew wants $15,000 to buy into a smoothie franchise. Your sister says: <i>"He dropped out of college. He never finishes anything."</i> The franchise rep says the deal ends this weekend.</p>`,
+c:[["Refuse. He dropped out before.",0,"You judged him on one past failure without looking at his plan or his three years managing a café."],
+["Lend it by the weekend deadline. Family is family.",1,"No review and no written terms. A fake deadline rushed you."],
+["Review his plan and experience, ignore the fake deadline, and lend in stages with a written agreement.",3,"His plan is solid and the 'deadline' was a sales tactic. You lend $7,500 now and the rest tied to milestones. He hits them."],
+["Avoid answering.",0,"Silence damages the relationship and decides nothing."]]}
+],
+[
+{t:"The Fraud Alert",sc:`<p>Your bank's system flags 1 in 100 transactions as "possibly fraudulent." Real fraud happens in about 1 in 10,000 transactions. Your card gets flagged at the grocery store. Your wife says, <i>"Someone stole our card number! Cancel everything!"</i></p>`,
+c:[["Cancel all your cards immediately.",0,"Almost every flag is a false alarm here: about 100 false flags for each real fraud. You spend a week without cards for nothing."],
+["Work out the base rate: nearly all flags are false alarms. Verify the charge with the bank before acting.",3,"You confirm the charge was yours. One call and done."],
+["Ignore all fraud alerts from now on.",1,"Most are false alarms, but some aren't. A quick check is the right response."],
+["Change all your passwords out of worry.",0,"That's action without analysis."]]},
+{t:"The Medication Ad",sc:`<p>A TV ad says: <i>"Our cholesterol drug reduces heart attack risk by 50%!"</i> Your brother wants to ask his doctor to switch immediately.</p>`,
+c:[["Switch right away. 50% is huge.",0,"In the study, heart attacks went from 2 in 100 to 1 in 100 people over five years. That's real, but it's a 1-point difference with side effects to weigh."],
+["Ask for the absolute numbers, from what to what, and discuss them with his doctor.",3,"2% down to 1%. With the absolute numbers, he and his doctor can weigh the benefit against cost and side effects properly."],
+["Ignore it. Ads always lie.",1,"Ads exaggerate, but the benefit might be real. Get the absolute numbers."],
+["Share the ad with the family.",0,"Spreading a relative number without context misleads others."]]},
+{t:"The Neighborhood Income",sc:`<p>A real estate listing says the neighborhood's <b>average household income is $180,000</b>, so the homes are 'priced for success.' Ten households live on the street.</p>`,
+c:[["Assume the neighbors are mostly high earners.",0,"One tech executive earns $1.2 million. The other nine average about $67,000."],
+["Ask for the median. One very high earner can pull the average way up.",3,"The median is $64,000. The 'average' was one outlier. You price your offer realistically."],
+["Assume the listing is lying.",1,"The number is technically true, just misleading. Ask the right follow-up."],
+["Skip the house entirely.",0,"The house may be fine. The statistic was the problem."]]},
+{t:"The Timeshare Fees",sc:`<p>You've paid $12,000 in timeshare fees over eight years. You haven't used it in three years. Fees rise to $1,800 a year. Your wife says, <i>"We've put so much in, we can't just walk away."</i></p>`,
+c:[["Keep it. You've invested too much.",0,"The $12,000 is gone either way. Keeping it costs $1,800 more every year for something you don't use."],
+["Ignore what's already spent. Compare only future costs and benefits, and explore legitimate exit options.",3,"Future cost: $1,800 a year for nothing. You use the resort's deed-back program and stop the bleeding."],
+["Sell it to the first company that calls.",1,"Leaving may be right, but many 'exit companies' are scams. Decide carefully."],
+["Wait another year and see.",0,"Waiting is another $1,800."]]},
+{t:"The Home Sale",sc:`<p>You're selling your house. A buyer's agent opens: <i>"My clients love it, but homes like this are going for $310,000. They'll offer $315,000 as a courtesy."</i> You hadn't researched prices yet.</p>`,
+c:[["Accept. $315,000 sounds fair since it's above market.",0,"Comparable homes actually sold for $355,000. The $310,000 'market' was an anchor."],
+["Get your own comparable sales data before responding to any number.",3,"Your agent pulls six recent sales averaging $352,000. You counter at $359,000 and close at $350,000."],
+["Refuse to talk to buyer's agents.",1,"You avoid the anchor but lose a buyer. Bring data, not avoidance."],
+["Counter at $330,000 to meet in the middle.",0,"Splitting the difference from their anchor still leaves $20,000 on the table."]]},
+{t:"The New Supplement",sc:`<p>Your knee pain hit its worst level in years last Monday. You started a new joint supplement Tuesday. By Friday, it felt much better. <i>"This stuff is amazing,"</i> you tell your friend.</p>`,
+c:[["Order a year's supply. It clearly works.",0,"Pain often peaks and then eases on its own. You started it at the worst moment, so improvement was likely anyway."],
+["Recognize regression to the mean: pain at its worst usually eases regardless. Track it longer before concluding.",3,"You track it for two months, including a week off it. No difference. You save $400 a year."],
+["Decide supplements never work.",1,"That's too broad. Just test this one properly."],
+["Tell everyone it cured your knee.",0,"One improvement right after a peak isn't evidence."]]},
+{t:"The Two Cars",sc:`<p>You're choosing between a $32,000 new sedan at 6.9% financing and a $24,000 three-year-old sedan at 7.4%. The dealer says: <i>"The new one's only $89 more a month!"</i></p>`,
+c:[["Buy the new one. $89 a month is nothing.",0,"Over a 72-month loan, that's about $6,400 more, plus higher insurance and faster depreciation."],
+["Calculate the full cost of each: total payments, insurance, depreciation, and warranty.",3,"The full comparison shows the used car saves about $9,000 over six years, with similar reliability. You choose deliberately."],
+["Buy the cheapest car on the lot.",1,"Cheapest isn't automatically best. Compare total cost and reliability."],
+["Decide on gut feeling at the dealership.",0,"Gut works best after the numbers are on paper."]]}
+],
+[
+{t:"The Building Fund",sc:`<p>You sit on a nonprofit's finance committee. The chairman proposes a $600,000 renovation loan. <i>"We all agree this is the future, right?"</i> Everyone nods. You've noticed donations have dropped three years in a row.</p>`,
+c:[["Nod along. Everyone agrees.",0,"The loan passes. Donations keep falling, and payments strain the budget for a decade."],
+["Raise the donation trend with data, and suggest asking: 'If this failed in three years, why?'",3,"The pre-mortem surfaces the donation risk. The project is phased: a smaller loan now and a capital campaign first."],
+["Vote no and say nothing.",1,"Your doubt is valid, but silent opposition doesn't help the group see the risk."],
+["Email concerns after the vote.",0,"Too late. Concerns belong before the decision."]]},
+{t:"The Extended Warranty",sc:`<p>Buying a $1,400 refrigerator, the salesperson strongly recommends a $299 five-year extended warranty. <i>"Repairs are so expensive these days. I'd never buy without it."</i></p>`,
+c:[["Buy it. He knows appliances.",0,"Stores often earn their highest profit margins on warranties, and salespeople may earn commissions on them. Most warranties are never used."],
+["Ask how he's paid on warranties, check the manufacturer's coverage and the product's reliability, then decide.",3,"The fridge already has a 1-year warranty and a strong reliability record. You decline and put $299 in your repair fund."],
+["Assume all salespeople are liars.",1,"He might genuinely believe it. Understanding incentives isn't calling him a liar."],
+["Buy the shorter, cheaper warranty.",0,"Same incentive problem at a smaller price."]]},
+{t:"The Free Seminar Lunch",sc:`<p>You attend a "free retirement income lunch" at a steakhouse. After a nice meal, the presenter says: <i>"Only five appointment slots left this week. You've enjoyed lunch on us; the least you can do is meet with me."</i></p>`,
+c:[["Book a slot. They were generous, and slots are limited.",0,"The lunch created a sense of obligation and the 'five slots' created urgency. Both are classic levers."],
+["Recognize the gift-and-deadline tactics, thank them, and decline any decision today.",3,"\"Thank you for lunch. I'll research on my own time.\" The obligation was never real."],
+["Complain loudly about the tactics.",1,"You saw the tactics, but a calm no is more effective."],
+["Book an appointment and plan to cancel.",0,"Committing creates pressure you'll have to fight later."]]},
+{t:"The Surgery Choice",sc:`<p>Your doctor describes two treatment options for your father. Option A: <i>"90% of patients are alive after five years."</i> Option B: <i>"10% of patients die within five years."</i> Your father is leaning toward A because it 'sounds better.'</p>`,
+c:[["Agree with A. It sounds much better.",0,"90% alive and 10% dead describe the same outcome. The wording, not the facts, drove the choice."],
+["Point out that both describe the same outcome. Restate them in the same frame and compare the real differences: recovery, side effects, cost.",3,"Same survival either way. The real differences are recovery time and side effects. Your father chooses based on those."],
+["Choose B to be contrarian.",0,"That's still letting the framing drive the choice."],
+["Ask for more time without addressing the framing.",1,"Time helps, but the framing bias remains."]]},
+{t:"The Angry Customer Post",sc:`<p>A neighbor posts: <i>"Mike's Auto ripped me off! Charged $900 for a $200 job! AVOID!"</i> The post has 400 angry comments. Mike's Auto has repaired your car for ten years.</p>`,
+c:[["Join the pile-on. That's outrageous.",0,"Later it emerges that the $900 included a timing belt the customer approved in writing. The outrage spread far faster than the facts."],
+["Notice the outrage, look for the full story, and wait for both sides.",3,"Mike posts the signed work order. The customer had approved the extra work. You share the correction."],
+["Defend Mike blindly because you like him.",1,"Loyalty isn't evidence either. Check both sides."],
+["Share it 'just so people know.'",0,"Sharing unverified accusations harms people before the facts arrive."]]},
+{t:"The Gym Membership",sc:`<p>A gym salesperson asks: <i>"You want to be healthier, right? And you agree consistency is key? And it's worth investing in yourself?"</i> Then: <i>"Great, so the 3-year prepaid plan makes sense. Sign here."</i></p>`,
+c:[["Sign. You agreed with everything.",0,"Agreeing that health matters doesn't mean a 3-year prepaid contract is right. The yes ladder did its job."],
+["Notice the yes ladder. Take the contract home, read the cancellation terms, and compare month-to-month options.",3,"The fine print shows no refunds and auto-renewal. You choose month-to-month at a slightly higher rate, with freedom to quit."],
+["Walk out. Gyms are scams.",1,"Exercise is valuable. The problem is this contract."],
+["Sign and plan to cancel in the trial window.",0,"Never sign something you plan to cancel."]]},
+{t:"The Investment Seminar",sc:`<p>A charismatic speaker shows photos of his yacht. <i>"My students make 30% a year trading options. 500 people in this room will learn my system. Only 20 coaching spots at $4,997 tonight."</i> The crowd buzzes. Your friend, who invited you, is reaching for his wallet.</p>`,
+c:[["Buy in. The excitement and the testimonials are convincing.",0,"Social proof, scarcity, luxury images, and survivorship bias all at once. Most retail options traders lose money."],
+["Name the tactics, ask for verified student results, follow the money, and decline calmly. Maybe talk with your friend.",3,"No audited results exist; the money comes from selling courses. You decline and share what you found with your friend, who keeps his $4,997."],
+["Heckle the speaker.",1,"You saw through it, but heckling convinces no one."],
+["Buy the cheaper online course instead.",0,"The cheaper course is the first rung of the same ladder."]]}
+],
+[
+{t:"The Price Increase",sc:`<p>You manage a small HVAC company. Your partner proposes raising prices 25% to boost profit. <i>"That's $200,000 more a year!"</i></p>`,
+c:[["Approve it. More revenue is good.",0,"Customers compare quotes. You lose 30% of your service contracts to competitors, and profit falls."],
+["Ask 'and then what?' Model how customers and competitors will respond before deciding.",3,"The model shows heavy customer loss. You raise prices 8% with better service guarantees. Revenue rises and customers stay."],
+["Refuse any price increase.",1,"Costs rise. Refusing to look at pricing isn't strategy."],
+["Raise prices and reverse it if customers leave.",0,"Lost customers don't come back easily."]]},
+{t:"The Book Deadline",sc:`<p>You're planning to publish a book. You estimate: <i>"Editing, cover, and formatting will take one month. I'll launch on my birthday, six weeks from now."</i></p>`,
+c:[["Announce the birthday launch publicly.",0,"Editing alone takes seven weeks. You miss your public date and scramble."],
+["Look at how long similar self-published books actually took, add a buffer, and set the date from that.",3,"Authors you ask report three to five months. You set a launch four months out and hit it calmly."],
+["Give up on a date entirely.",1,"Deadlines help, as long as they're realistic."],
+["Hire extra help to rush it in six weeks.",0,"Rushing causes errors that are hard to fix after publishing."]]},
+{t:"The Car Trouble",sc:`<p>Your car battery died three times this month. Your brother-in-law says: <i>"Someone's messing with your car at night. Probably that neighbor you argued with."</i></p>`,
+c:[["Install cameras and confront the neighbor.",0,"The mechanic finds a glovebox light that stays on and drains the battery. The neighbor relationship is damaged for nothing."],
+["Check the simplest explanations first: battery age, a parasitic drain, or something left on.",3,"A $15 fix: the glovebox switch. Battery problems solved, neighbor relationship intact."],
+["Tell your brother-in-law he's paranoid.",1,"Probably true, but checking the facts settles it better than arguing."],
+["Buy a new battery and hope.",1,"It might help, but you haven't found the cause."]]},
+{t:"The Grandson's Voicemail",sc:`<p>A voicemail sounds exactly like your grandson: <i>"Grandpa, I lost my phone. I'm stranded in Phoenix. Please send $600 by Zelle to this number. I'll explain later."</i></p>`,
+c:[["Send it. It's definitely his voice.",0,"AI can clone a voice from a few seconds of video posted online. Your grandson was at work in town."],
+["Verify through a second channel: call his real number, his parents, or use your family code word.",3,"His mom confirms he's at work. The voicemail was an AI voice clone. You report it and warn the family."],
+["Delete it without telling anyone.",1,"You avoided the scam, but your family stays unwarned."],
+["Send half to be safe.",0,"Half is still lost to a scammer."]]},
+{t:"The Bonus Check",sc:`<p>You received a $10,000 consulting bonus. Your friend says: <i>"Treat yourself! Take that two-week European cruise you've always wanted."</i></p>`,
+c:[["Book the cruise. You earned it.",0,"Possibly fine, but you never compared it with paying off your 22% credit card balance or your emergency fund."],
+["List the alternatives (high-interest debt, emergency fund, investing, the cruise) and compare what each choice gives up.",3,"You pay off the $4,000 credit card, top up the emergency fund, and book a shorter $3,500 cruise. Fun AND financial progress."],
+["Save all of it. Fun is wasteful.",1,"Enjoyment matters too. The point is choosing deliberately."],
+["Spend it on whatever comes up.",0,"That's no decision at all."]]},
+{t:"The Dream Property",sc:`<p>Your friend wants you to go in 50/50 on a $400,000 investment property: <i>"Let's sign the purchase contract this week. We'll figure out the details later."</i></p>`,
+c:[["Sign this week. You trust him.",0,"Joint property ownership is very hard to undo. When he wants to sell in year two and you don't, there's no agreement to settle it."],
+["Recognize this is a one-way door. Slow down, get a written partnership agreement, and consider starting smaller.",3,"You draft an agreement covering exits, repairs, and disputes first. It reveals real differences in your plans, and you avoid a costly mistake."],
+["Refuse to ever invest with friends.",1,"Partnerships can work with clear agreements. Blanket refusal isn't analysis."],
+["Sign and work out details later.",0,"'Later' is when disputes happen."]]},
+{t:"The Retirement Move",sc:`<p>You and your wife are considering retiring to Arizona to be near your daughter. Your son says: <i>"Sell the house now; prices are high!"</i> Your best friend says: <i>"Never leave. All your friends are here."</i></p>`,
+c:[["Sell immediately while prices are high.",0,"You rush into a one-way door without testing life there. Six months later you miss your community and can't easily come back."],
+["Stay put. Moving is too risky.",0,"Doing nothing ignores real benefits: family, grandchildren, and lower costs."],
+["Gather the facts, consider second-order effects, and start with a reversible step: a 2-month rental in Arizona before selling.",3,"The trial rental shows you love being near the grandkids but need a social circle and friends first. You build those, then move with confidence a year later."],
+["Let your kids decide for you.",1,"Their input matters, but it's your life and your decision."]]}
+],
+[
+{t:"The Diet You Recommended",sc:`<p>Last year you strongly recommended a diet plan to a community group you lead. Several members tried it. Now three report it raised their cholesterol, and a new study questions it.</p>`,
+c:[["Defend it. Everyone reacts differently.",0,"Defending your recommendation over the evidence costs you credibility, and possibly costs others their health."],
+["Update publicly: share the new evidence, admit what you got wrong, and encourage them to consult their doctors.",3,"Your honesty earns more trust than being right would have. Several members say it's why they value your advice."],
+["Quietly stop mentioning it.",1,"Better than defending it, but people still following your advice deserve to know."],
+["Claim you never really recommended it.",0,"That damages trust far more than an honest correction would."]]},
+{t:"The Weather Call",sc:`<p>You're organizing an outdoor neighborhood picnic for 200 people. A friend asks: <i>"Will it rain Saturday? Yes or no? We need to decide on the tent rental."</i> Forecast: 40% chance of rain.</p>`,
+c:[["'No, 40% means it probably won't rain.' Skip the tent.",0,"40% is a real chance. It rains, and 200 people huddle under trees."],
+["'Yes, it'll rain.' Rent the tent and cancel the games.",1,"Overconfident in the other direction. 60% of the time it won't rain."],
+["Think in probabilities: a 40% chance, compared against the cost of a tent ($400) versus a ruined picnic. Rent the tent and keep the plan.",3,"$400 is cheap insurance against a 40% risk to 200 people. It drizzles for an hour; everyone stays dry."],
+["Say nobody can know the weather.",0,"True, but useless. Estimates guide decisions."]]},
+{t:"The Job You Turned Down",sc:`<p>Two years ago you turned down a job offer from a startup after careful research: high risk, low salary, unproven product. The company just sold for $300 million. Your old coworker who took the job is now wealthy.</p>`,
+c:[["Conclude you made a terrible mistake and take more risks from now on.",0,"Learning from one lucky outcome leads to reckless choices. Most startups like that fail."],
+["Judge the decision by what you knew then: was the reasoning sound? Would you decide the same with the same information?",3,"Your notes show a sound decision given the facts. You keep your judgment and let go of the regret."],
+["Insist the sale was a fluke and they don't deserve it.",1,"Bitterness doesn't improve future decisions."],
+["Avoid career decisions altogether.",0,"Avoidance is a decision with its own costs."]]},
+{t:"The Chest Discomfort",sc:`<p>You feel pressure in your chest and some shortness of breath while doing yard work. It's probably just exertion and heat. Your wife wants to call 911. You don't want to make a fuss.</p>`,
+c:[["Wait it out. It's probably nothing.",0,"If it is a heart attack, minutes matter. Waiting for certainty is the riskiest choice."],
+["Weigh the lopsided costs: an unnecessary ER visit is a small inconvenience; an untreated heart attack could be fatal. Call now.",3,"Paramedics find early signs of a cardiac problem, caught in time. If it had been nothing, the cost would have been an afternoon."],
+["Drive yourself to urgent care later today.",1,"Better than nothing, but driving yourself and waiting adds danger."],
+["Search your symptoms online first.",0,"Searching wastes critical minutes."]]},
+{t:"The Business Partners",sc:`<p>You co-own a small business with your longtime friend. He insists: <i>"We have to expand to a second location now."</i> You insist: <i>"Absolutely not."</i> You've argued for weeks.</p>`,
+c:[["Hold firm until he gives up.",0,"You 'win,' but he grows resentful and eventually sells his share."],
+["Give in to keep the peace.",0,"The expansion strains finances you were worried about, and resentment shifts to you."],
+["Ask about the needs underneath. Why does he want to expand? Why do you resist? Then look for options that meet both.",3,"He wants growth because his son is joining the business; you fear debt. A mobile unit tests demand with little debt and gives his son a role. You both get what you need."],
+["Hire a mediator immediately.",1,"Mediation can help, but you haven't tried simply asking 'why' yet."]]},
+{t:"Your Favorite Theory",sc:`<p>For years you've said your town's crime is rising. A local reporter shows police data: overall crime has fallen 15% over five years, though car break-ins rose.</p>`,
+c:[["Dismiss the data. You know what you see.",0,"Your impression came from a few dramatic news stories. The data you'd demand from anyone else says otherwise."],
+["Apply the same scrutiny to your belief that you'd apply to anyone else's: check the data's source, then update your view.",3,"The data holds up. You update: overall crime is down, car break-ins are up. Now your concern is specific and useful."],
+["Decide all statistics are manipulated.",1,"Some are, but blanket dismissal is a way of avoiding evidence."],
+["Stop talking about crime entirely.",0,"Avoidance isn't updating."]]},
+{t:"The Mentee",sc:`<p>A young coworker asks your advice: <i>"I'm going to put my entire $15,000 savings into a friend's food truck. Isn't that a great idea?"</i></p>`,
+c:[["Tell her it's a terrible idea.",0,"She stops listening and does it anyway. Telling doesn't teach."],
+["Tell her to follow her heart.",0,"Encouragement without examination leaves her alone with the risk."],
+["Ask questions that help her discover the issues herself: How do food trucks usually do? What if it fails? Is there a smaller first step?",3,"Through your questions she realizes she'd have no emergency fund. She invests $4,000 for a small share and keeps the rest. Either way, she's learned how to think it through."],
+["Give a lecture on small business failure rates.",1,"The facts are right, but lectures create resistance."]]}
+]
+];
+
+/* ===================== Habit & retention features =====================
+   All optional. None affect certification requirements. */
+const DAY=86400000;
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function daysBetween(a,b){return Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/DAY);}
+function addDays(n){const d=new Date(Date.now()+n*DAY);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function niceDate(s){try{return new Date(s+"T12:00").toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});}catch(e){return s;}}
+function strip(h){return String(h).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();}
+
+/* ---- completed cases pool (for daily principle & weekly review) ---- */
+function donePool(){
+  const p=[];
+  LEVELS.forEach((lv,L)=>{const n=certified(L)?PER:scores(L).length;for(let C=0;C<n;C++)p.push({L,C});});
+  return p;
+}
+
+/* ---- Principle of the Day ---- */
+function principleToday(){
+  let pool=donePool(); if(!pool.length) pool=[0,1,2,3,4,5,6].map(C=>({L:0,C}));
+  const n=Math.floor(new Date(today()+"T12:00").getTime()/DAY);
+  const x=pool[n%pool.length], c=LEVELS[x.L].cases[x.C];
+  return {L:x.L,C:x.C,skill:c.s,watch:strip(c.r)};
+}
+function dailyDone(){return S.daily&&S.daily.last===today();}
+function dailyStreak(){if(!S.daily)return 0;const g=daysBetween(S.daily.last,today());return g<=1?S.daily.streak:0;}
+function applyToday(){
+  S.daily=S.daily||{last:null,streak:0,total:0};
+  if(S.daily.last===today())return;
+  const g=S.daily.last?daysBetween(S.daily.last,today()):99;
+  S.daily.streak = g===1 ? S.daily.streak+1 : 1;
+  S.daily.last=today(); S.daily.total=(S.daily.total||0)+1;
+  save(); const y=window.scrollY; render(); window.scrollTo({top:y});
+  toast(`✔ Principle applied`,`Daily streak: ${S.daily.streak} day${S.daily.streak===1?"":"s"}`); check();
+}
+function principleCard(dark){
+  const p=principleToday(), done=dailyDone(), st=dailyStreak();
+  if(dark) return `<div class="cv-pod"><div class="cv-pod-k">Principle of the Day</div><b>${p.skill}</b><div>${p.watch}</div></div>`;
+  return `<div class="card" style="border-left:4px solid var(--gold)">
+    <div class="kicker">☀ Principle of the Day${st?` · 🔥 ${st}-day streak`:""}</div>
+    <div style="font-weight:700;font-size:17px">${p.skill}</div>
+    <p style="font-size:15.5px;margin:4px 0 10px"><b>Watch for it today:</b> ${p.watch}</p>
+    <button class="btn small" ${done?"disabled":""} onclick="applyToday()">${done?"✓ Applied today. See you tomorrow.":"I watched for it / applied it today"}</button>
+  </div>`;
+}
+
+/* ---- Weekly Review (spaced retrieval) ---- */
+let QZ=null;
+function reviewDue(){
+  if(donePool().length<3) return false;
+  const last=S.quizLog&&S.quizLog.length?S.quizLog[S.quizLog.length-1].d:null;
+  return !last || daysBetween(last,today())>=7;
+}
+function reviewStreak(){
+  const log=S.quizLog||[]; if(!log.length) return 0;
+  let s=1; for(let i=log.length-1;i>0;i--){ if(daysBetween(log[i-1].d,log[i].d)<=14) s++; else break; }
+  return daysBetween(log[log.length-1].d,today())<=14 ? s : 0;
+}
+function startQuiz(){
+  const pool=donePool(); if(pool.length<3){toast("Complete 3 cases first","The review draws on cases you've finished");return;}
+  const skills=[...new Set(LEVELS.flatMap(l=>l.cases.map(c=>c.s)))];
+  const picks=shuffle(pool.length).slice(0,Math.min(5,pool.length)).map(i=>pool[i]);
+  while(picks.length<5) picks.push(pool[Math.floor(Math.random()*pool.length)]);
+  QZ={i:0,score:0,picked:null,qs:picks.map((x,k)=>{
+    const c=LEVELS[x.L].cases[x.C];
+    const prompt = k%2===0 ? strip(c.r) : strip((c.sc.match(/<p>(.*?)<\/p>/)||["",c.sc])[1]);
+    const others=shuffle(skills.length).map(i=>skills[i]).filter(s=>s!==c.s).slice(0,3);
+    const opts=shuffle(4).map(i=>[c.s,...others][i]);
+    return {L:x.L,C:x.C,prompt,kind:k%2===0?"Which principle does this example illustrate?":"Which principle is being tested in this situation?",opts,ans:c.s};
+  })};
+  S.view="quiz"; save(); render();
+}
+function quizV(){
+  if(!QZ) return `<div class="card"><h2>Weekly Review</h2><p>Five quick questions drawn from the cases you've completed. Retrieval practice like this is one of the most effective ways to make learning stick.</p>
+    <button class="btn primary" onclick="startQuiz()">Start Review</button><button class="btn ghost" onclick="go('home')">← Program Home</button></div>`;
+  if(QZ.i>=QZ.qs.length){
+    return `<div class="card center"><div class="kicker">Weekly Review Complete</div>
+      <div class="score ${QZ.score>=4?'good':QZ.score>=3?'mid':'bad'}"><span class="pts">${QZ.score}/5</span>${QZ.score===5?"Perfect recall":QZ.score>=3?"Solid recall":"Worth reviewing"}</div>
+      <p>Review streak: <b>${reviewStreak()} week${reviewStreak()===1?"":"s"}</b>. Your next review will be due in 7 days.</p>
+      <p style="font-size:15px;color:var(--muted)">This is practice only. It never affects your certification.</p>
+      <button class="btn primary" onclick="QZ=null;go('home')">Done</button></div>`;
+  }
+  const q=QZ.qs[QZ.i], c=LEVELS[q.L].cases[q.C], answered=QZ.picked!==null;
+  return `<div class="progress">${QZ.qs.map((_,i)=>`<span class="${i<QZ.i?'done':i===QZ.i?'now':''}"></span>`).join("")}</div>
+  <div class="card">
+    <div class="kicker">Weekly Review · Question ${QZ.i+1} of 5</div>
+    <p style="font-weight:600">${q.kind}</p>
+    <div class="speech">${q.prompt}</div>
+    ${q.opts.map((o,i)=>{let st="";if(answered){if(o===q.ans)st="border-color:var(--green);background:#eef6ee";else if(i===QZ.picked)st="border-color:var(--red);background:#fbeceb";}
+      return `<button class="btn" style="${st}" ${answered?"disabled":""} onclick="pickQ(${i})">${o}</button>`;}).join("")}
+    ${answered?`<div class="lesson">${q.opts[QZ.picked]===q.ans?"<b class='good'>Correct.</b> ":"<b class='bad'>Not quite.</b> "}${c.l}<br><span style="font-size:14px;color:var(--muted)">From Case ${ROMAN[q.L]}.${q.C+1}: ${c.t}</span></div>
+      <button class="btn primary" onclick="QZ.i++;QZ.picked=null;if(QZ.i>=5)finishQuiz();render()">${QZ.i<4?"Next Question →":"See Results"}</button>`:""}
+  </div>`;
+}
+function pickQ(i){if(QZ.picked!==null)return;QZ.picked=i;if(QZ.qs[QZ.i].opts[i]===QZ.qs[QZ.i].ans)QZ.score++;render();}
+function finishQuiz(){S.quizLog=S.quizLog||[];S.quizLog.push({d:today(),score:QZ.score});save();check();}
+
+/* ---- Decision Log (calibration) ---- */
+function decisionsDue(){return (S.decisions||[]).filter(d=>!d.reviewed&&d.due<=today());}
+function addDecision(){
+  const t=$("dl-t").value.trim(), ex=$("dl-e").value.trim(), cf=+$("dl-c").value, dd=+$("dl-d").value;
+  if(!t||!ex){toast("Fill in the decision and your expectation","Both are needed to learn from it later");return;}
+  S.decisions=S.decisions||[];
+  S.decisions.unshift({id:Date.now(),text:t,expect:ex,conf:cf,created:today(),due:addDays(dd),reviewed:false});
+  save(); render(); toast("📓 Decision logged",`Review on ${niceDate(addDays(dd))}`); check();
+}
+function reviewDecision(id){
+  const d=S.decisions.find(x=>x.id===id); const out=$("dr-o-"+id).value.trim(), les=$("dr-l-"+id).value.trim(), r=document.querySelector(`input[name="dr-r-${id}"]:checked`);
+  if(!out||!r){toast("Record what happened and pick an outcome","Then add your lesson if you have one");return;}
+  d.outcome=out; d.result=r.value; d.lesson=les; d.reviewed=true; d.reviewedOn=today();
+  save(); render(); toast("Decision reviewed","Your calibration has been updated"); check();
+}
+function delDecision(id){S.decisions=S.decisions.filter(x=>x.id!==id);save();render();}
+function calibration(){
+  const rv=(S.decisions||[]).filter(d=>d.reviewed); if(!rv.length) return "";
+  const groups={}; rv.forEach(d=>{(groups[d.conf]=groups[d.conf]||[]).push(d.result==="yes"?1:d.result==="partly"?.5:0);});
+  const rows=Object.keys(groups).sort((a,b)=>a-b).map(k=>{const a=groups[k],hit=Math.round(a.reduce((x,y)=>x+y,0)/a.length*100);
+    const diff=hit-k, msg=a.length<3?"<span style='color:var(--muted)'>need more data</span>":Math.abs(diff)<=10?"<span class='good'>well calibrated</span>":diff<0?"<span class='bad'>overconfident</span>":"<span class='mid'>underconfident</span>";
+    return `<tr><td>${k}% sure (${a.length})</td><td>${hit}% right · ${msg}</td></tr>`;}).join("");
+  return `<div class="card"><h3>Your Calibration</h3><p style="font-size:15px">When you say you're 70% sure, are you right about 70% of the time? This is how good judgment is measured.</p><table class="t">${rows}</table></div>`;
+}
+function decisionsV(){
+  const ds=S.decisions||[], due=decisionsDue(), open=ds.filter(d=>!d.reviewed&&d.due>today()), done=ds.filter(d=>d.reviewed);
+  return `<div class="card">
+    <h2>📓 Decision Log</h2>
+    <p style="font-size:15.5px">Record a real decision, what you expect to happen, and how sure you are. When the review date comes, record what actually happened. Over time you'll see exactly where your judgment is strong, and where it isn't.</p>
+    <p style="font-size:14px;color:var(--muted)">Optional practice. It never affects certification.</p>
+    <label style="font-size:14px;font-weight:600">The decision</label>
+    <textarea id="dl-t" placeholder="e.g., Accept the speaking invitation in March"></textarea>
+    <label style="font-size:14px;font-weight:600">What I expect to happen</label>
+    <textarea id="dl-e" placeholder="e.g., It will lead to at least one more paid invitation"></textarea>
+    <div class="row">
+      <div style="flex:1"><label style="font-size:14px;font-weight:600">How sure?</label>
+        <select id="dl-c" class="sel">${[50,60,70,80,90,100].map(v=>`<option value="${v}" ${v===70?"selected":""}>${v}%</option>`).join("")}</select></div>
+      <div style="flex:1"><label style="font-size:14px;font-weight:600">Review in</label>
+        <select id="dl-d" class="sel"><option value="7">1 week</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="180">6 months</option></select></div>
+    </div>
+    <button class="btn primary" onclick="addDecision()">Log Decision</button>
+  </div>
+  ${due.length?`<div class="card" style="border:2px solid var(--gold)"><h3>⏰ Ready for Review (${due.length})</h3>${due.map(d=>`<div class="mission">
+    <h4>${esc(d.text)}</h4><p style="font-size:15px;margin:0 0 6px"><b>You expected:</b> ${esc(d.expect)} <b>(${d.conf}% sure)</b><br><span style="color:var(--muted);font-size:14px">Logged ${niceDate(d.created)}</span></p>
+    <textarea id="dr-o-${d.id}" placeholder="What actually happened?"></textarea>
+    <div style="font-size:15px;margin:8px 0">Did it turn out as you expected?<br>
+      <label><input type="radio" name="dr-r-${d.id}" value="yes"> Yes</label> &nbsp; <label><input type="radio" name="dr-r-${d.id}" value="partly"> Partly</label> &nbsp; <label><input type="radio" name="dr-r-${d.id}" value="no"> No</label></div>
+    <textarea id="dr-l-${d.id}" placeholder="Lesson learned (optional)"></textarea>
+    <button class="btn small" onclick="reviewDecision(${d.id})">Save Review</button></div>`).join("")}</div>`:""}
+  ${calibration()}
+  ${open.length?`<div class="card"><h3>Waiting (${open.length})</h3>${open.map(d=>`<div class="mrow" style="cursor:default"><div><b>${esc(d.text)}</b><span>${d.conf}% sure · review ${niceDate(d.due)}</span></div><button class="btn ghost" style="width:auto;margin:0" onclick="delDecision(${d.id})">✕</button></div>`).join("")}</div>`:""}
+  ${done.length?`<div class="card"><h3>Reviewed (${done.length})</h3>${done.map(d=>`<div class="mrow" style="cursor:default"><div><b>${esc(d.text)}</b><span>${d.conf}% sure → ${d.result==="yes"?"✓ as expected":d.result==="partly"?"◐ partly":"✗ not as expected"}${d.lesson?` · Lesson: ${esc(d.lesson)}`:""}</span></div></div>`).join("")}</div>`:""}
+  <div class="card"><button class="btn small" onclick="go('home')">← Program Home</button></div>`;
+}
+
+/* ---- Teach-Back ---- */
+function teachBox(L){
+  const t=(S.teach&&S.teach[L])||{text:"",done:false}, unlocked=scores(L).length>=PER||certified(L);
+  if(!unlocked) return `<div class="card" style="opacity:.6"><h3>🎤 Teach-Back · Optional</h3><p style="margin:0;font-size:15px">Unlocks after you finish all 7 cases in this level.</p></div>`;
+  return `<div class="card" id="tb-${L}">
+    <h3>🎤 Teach-Back · Optional</h3>
+    <p style="font-size:15.5px">Explain this level's key ideas in your own words, as if you were teaching a class. Include at least one real example from your own life. Explaining it is the best proof you understand it.</p>
+    <textarea style="min-height:140px" placeholder="If I were teaching this level, I would say..." oninput="tbNote(${L},this.value)">${esc(t.text||"")}</textarea>
+    <button class="btn small" onclick="tbDone(${L})">${t.done?"✓ Teach-Back Complete (tap to undo)":"Mark Teach-Back Complete"}</button>
+  </div>`;
+}
+function tbNote(L,v){S.teach=S.teach||{};const t=S.teach[L]||{text:"",done:false};t.text=v;S.teach[L]=t;save();}
+function tbDone(L){S.teach=S.teach||{};const t=S.teach[L]||{text:"",done:false};
+  if(!t.done&&(t.text||"").trim().length<80){toast("Write a bit more first","At least a few sentences, as if teaching");return;}
+  t.done=!t.done;S.teach[L]=t;const y=window.scrollY;render();window.scrollTo({top:y});check();}
+
+/* ---- Home "This Week" card ---- */
+function weekCard(){
+  const items=[];
+  if(reviewDue()) items.push(`<div class="mrow" onclick="QZ=null;go('quiz')"><div><b>🧠 Weekly Review is ready</b><span>5 quick questions · keeps your learning sharp${reviewStreak()?` · ${reviewStreak()}-week streak`:""}</span></div><div class="go">›</div></div>`);
+  const dd=decisionsDue();
+  if(dd.length) items.push(`<div class="mrow" onclick="go('decisions')"><div><b>📓 ${dd.length} decision${dd.length===1?"":"s"} ready for review</b><span>Record what actually happened</span></div><div class="go">›</div></div>`);
+  if(!items.length) return "";
+  return `<div class="card"><h3>This Week</h3>${items.join("")}</div>`;
+}
+
+/* ---- Retakes use alternate scenarios ---- */
+function useRetake(L){return !S.practice && (S.attempts[L]||1)%2===0 && RETAKE[L];}
+
 const ROMAN=["I","II","III","IV","V"];
 const PASS=17, NEED_M=3, NEED_ST=2, PER=7, MAXS=21;
 const FINISH=[
@@ -844,6 +1218,12 @@ const BADGES=[
   {id:"research",ic:"🎓",n:"Researcher",d:"Complete all 3 study items in a level"},
   {id:"ten",ic:"📋",n:"Practitioner",d:"Complete 10 Field Missions"},
   {id:"dist",ic:"★",n:"Distinction",d:"Certify a level with Distinction"},
+  {id:"daily7",ic:"🔥",n:"Daily Discipline",d:"Apply the Principle of the Day 7 days in a row"},
+  {id:"recall",ic:"🧠",n:"Sharp Recall",d:"Complete a Weekly Review"},
+  {id:"steady",ic:"📆",n:"Steady Mind",d:"Complete 4 Weekly Reviews in a row"},
+  {id:"decide",ic:"📓",n:"Decision Maker",d:"Log your first decision"},
+  {id:"calib",ic:"🎯",n:"Calibrated",d:"Review 5 logged decisions"},
+  {id:"teach",ic:"🎤",n:"Teacher",d:"Complete a Teach-Back"},
   {id:"c0",ic:"Ⅰ",n:"Cognitor I",d:"Certify Level I"},
   {id:"c1",ic:"Ⅱ",n:"Cognitor II",d:"Certify Level II"},
   {id:"c2",ic:"Ⅲ",n:"Cognitor III",d:"Certify Level III"},
@@ -885,6 +1265,10 @@ function earned(){
   if(allSc.some(p=>p===3)) e.add("sharp");
   Object.values(S.sc).forEach(a=>{for(let i=0;i+2<a.length;i++) if(a[i]===3&&a[i+1]===3&&a[i+2]===3) e.add("streak"); if(a.length===PER&&a.every(p=>p===3)) e.add("sweep");});
   if(Object.keys(S.cv||{}).length>=10) e.add("scholar");
+  if(S.daily&&S.daily.streak>=7) e.add("daily7");
+  if((S.quizLog||[]).length) e.add("recall"); if(reviewStreak()>=4) e.add("steady");
+  if((S.decisions||[]).length) e.add("decide"); if((S.decisions||[]).filter(d=>d.reviewed).length>=5) e.add("calib");
+  if(Object.values(S.teach||{}).some(t=>t.done)) e.add("teach");
   LEVELS.forEach((_,i)=>{if(stDone(i)===3) e.add("research");});
   if(allMissions()>=1) e.add("field"); if(allMissions()>=10) e.add("ten");
   LEVELS.forEach((_,i)=>{if(certified(i)) e.add("c"+i); if(distinction(i)) e.add("dist");});
@@ -916,12 +1300,14 @@ function header(){
   else if(v==="cabinet") l="Credentials & Rewards";
   else if(v==="cert") l="Certificate";
   else if(v==="card") l="Membership Card";
+  else if(v==="quiz") l="Weekly Review";
+  else if(v==="decisions") l="Decision Log";
   $("hL").textContent=l;
   $("hR").textContent=S.name? `${title()} 🎖`:"";
 }
 function render(){
   header();
-  const map={cover:coverV,card:cardV,setup:setupV,home:homeV,scene:sceneV,result:resultV,review:reviewV,cabinet:cabinetV,cert:certV};
+  const map={quiz:quizV,decisions:decisionsV,cover:coverV,card:cardV,setup:setupV,home:homeV,scene:sceneV,result:resultV,review:reviewV,cabinet:cabinetV,cert:certV};
   $("app").innerHTML=(map[S.view]||homeV)();
   const f=$("app").firstElementChild; f&&f.classList.add("fade");
   if(S.view==="setup") pickRT(S.rt,true);
@@ -974,6 +1360,8 @@ function homeV(){
     <p style="color:var(--muted);margin:0">Rank: <b style="color:var(--ink)">${title()}</b></p>
   </div>
   ${continueCard()}
+  ${principleCard()}
+  ${weekCard()}
   ${missionsCard()}
   <div class="card">
     <h3>Certification Track</h3>
@@ -982,6 +1370,7 @@ function homeV(){
     ${cur>=LEVELS.length?`<p class="center"><b>All five levels certified. You hold the Society's highest rank: Cognitor, Level V.</b></p>`:""}
   </div>
   <div class="card">
+    <div class="row"><button class="btn small" onclick="go('decisions')">📓 Decision Log</button><button class="btn small" onclick="QZ=null;go('quiz')">🧠 Weekly Review</button></div>
     <button class="btn small" onclick="go('card')">🪪 Membership Card</button>
     <button class="btn small" onclick="go('cabinet')">🎖 Credentials, Rewards & Badges</button>
     <button class="btn ghost" onclick="go('setup')">Edit name or reward type</button>
@@ -995,17 +1384,18 @@ function enter(L){
   else { S.C=scores(L).length; S.asked=[]; S.an=false; S.order=null; S.view="scene"; }
   save(); render();
 }
-function cs(){return LEVELS[S.L].cases[S.C];}
+function cs(){const b=LEVELS[S.L].cases[S.C]; if(useRetake(S.L)){const r=RETAKE[S.L][S.C]; return Object.assign({},b,{t:r.t,sc:r.sc,c:r.c,retake:true});} return b;}
 
 function sceneV(){
   const c=cs(); if(!S.order){S.order=shuffle(4);save();}
   const left=3-S.asked.length;
   return `<div class="progress">${[...Array(PER).keys()].map(i=>`<span class="${i<S.C?'done':i===S.C?'now':''}"></span>`).join("")}</div>
   <div class="card">
-    <div class="kicker">Case ${ROMAN[S.L]}.${S.C+1} · ${c.s}</div>
+    <div class="kicker">Case ${ROMAN[S.L]}.${S.C+1} · ${c.s}${c.retake?" · Retake Scenario":""}</div>
     <h2>${c.t}</h2>
     ${c.sc}
-    <div class="row">
+    ${c.retake?`<p style="font-size:14px;color:var(--muted)"><i>Retake scenarios are new situations testing the same principle. Use what you learned.</i></p>`:""}
+    <div class="row" style="${c.retake?'display:none':''}">
       <button class="btn small" onclick="tog('qp')">🔍 Inquiries (${left})</button>
       <button class="btn small" onclick="togAn()">🧠 Analysis Mode</button>
     </div>
@@ -1053,7 +1443,7 @@ function togM(L,C){const k=mk(L,C),st=S.missions[k]||{done:false,note:""};st.don
 function resultV(){
   const c=cs(), ch=c.c[S.last], p=ch[1];
   const cls=p===3?"good":p===1?"mid":"bad", v=p===3?"Sound judgment":p===1?"Partially sound":"Flawed judgment";
-  const n=S.asked.length===0 && p===3 ? `<p><i>Dr. Ward, your instructor: "Correct, and notice you didn't need to ask this time. Make inquiries a habit anyway; most real situations won't be this clear, and the deciding fact is often the one you only find by asking."</i></p>`
+  const n=c.retake?"":S.asked.length===0 && p===3 ? `<p><i>Dr. Ward, your instructor: "Correct, and notice you didn't need to ask this time. Make inquiries a habit anyway; most real situations won't be this clear, and the deciding fact is often the one you only find by asking."</i></p>`
     :S.asked.length===0?`<p><i>Dr. Ward, your instructor: "You decided without a single inquiry. Use the Inquiries button before you judge. In the real world, the deciding fact is usually the one you didn't ask about."</i></p>`
     :S.asked.length===3?`<p><i>Dr. Ward: "Good. You gathered the facts before rendering judgment."</i></p>`:"";
   const last=S.C===PER-1;
@@ -1159,7 +1549,7 @@ function reviewV(){
   let status;
   if(cert) status=`<p class="center good"><b>🎖 Certified ${fmtDate(S.cert[L])}${distinction(L)?" · ★ with Distinction":""}</b></p>`;
   else if(!done) status=`<p class="center" style="font-size:15px">${sc.length===0?"Start with the Study section below, then begin your cases.":`Cases remaining: ${PER-sc.length}`}</p>`;
-  else if(!okS) status=`<p class="center bad"><b>Score below the ${PASS}-point standard.</b></p><p class="center" style="font-size:15px">Review the lessons, then retake the level. Your Field Missions are kept.</p>`;
+  else if(!okS) status=`<p class="center bad"><b>Score below the ${PASS}-point standard.</b></p><p class="center" style="font-size:15px">Review the lessons, then retake the level. The retake uses new scenarios testing the same principles. Your study and Field Missions are kept.</p>`;
   else status=`<p class="center mid"><b>Case standard met.</b> To certify, finish: ${!okT?`${NEED_ST-sd} more study item${NEED_ST-sd===1?"":"s"}`:""}${!okT&&!okM?" and ":""}${!okM?`${NEED_M-m} more Field Mission${NEED_M-m===1?"":"s"}`:""}.</p>`;
   return `<div class="card">
     <div class="kicker">Level ${ROMAN[L]} · ${lv.name}</div>
@@ -1183,6 +1573,7 @@ function reviewV(){
     <h3>Cases</h3>
     <table class="t">${lv.cases.map((c,i)=>`<tr><td>${ROMAN[L]}.${i+1} ${c.s}${i<sc.length?`<br><a href="#" onclick="practice(${L},${i});return false" style="font-size:14px;color:var(--muted)">Practice again</a>`:""}</td><td class="${sc[i]===3?'good':sc[i]===1?'mid':sc[i]===0?'bad':''}">${sc[i]??"–"}${i<sc.length?"/3":""}</td></tr>`).join("")}</table>
   </div>
+  ${teachBox(L)}
   <div class="card" id="ms-${L}">
     <h3>Field Missions · Level ${ROMAN[L]}</h3>
     <p style="font-size:15px">Missions unlock as you complete each case. These are where the training becomes real.</p>
@@ -1259,6 +1650,7 @@ function coverV(){
       <div class="cv-rule"></div>
       <div class="cv-tag">The Discipline of Sound Judgment</div>
       <div class="cv-motto">Gather the facts<br>Weigh the evidence<br>Decide with clarity</div>
+      ${S.name?principleCard(true):""}
       ${back}
       ${S.name&&nextStep()?`<div class="cv-next">Next: ${nextStep().where}<br><i>${nextStep().what}</i></div>
       <button class="cv-enter" onclick="${nextStep().act}">Continue</button>
